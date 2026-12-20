@@ -1,0 +1,2 @@
+{"session":"s1","task":"planning","operation":"run","sequence":1,"component":"detection","settingKey":"planning.detection","requested":true,"effective":true,"permissionDecision":"allow","effect":"executed"}
+{"session":"s1","task":"planning","operation":"run","sequence":2,"component":"detection","settingKey":"planning.detection","requested":true,"effective":false,"permissionDecision":"deny","effect":"blocked"}

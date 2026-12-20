@@ -1,0 +1,1642 @@
+{
+  "schemaVersion": "controltrace-verification/1",
+  "generatedBy": "node --test test/controltrace.test.mjs",
+  "original": {
+    "renamed": false,
+    "mutations": [
+      {
+        "id": "M01",
+        "category": "no-op-handler",
+        "detected": true,
+        "actualCategories": [
+          "no-op-handler"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 180,
+        "brokenEdges": 354
+      },
+      {
+        "id": "M02",
+        "category": "no-op-handler",
+        "detected": true,
+        "actualCategories": [
+          "no-op-handler"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 180,
+        "brokenEdges": 354
+      },
+      {
+        "id": "M03",
+        "category": "missing-ipc-binding",
+        "detected": true,
+        "actualCategories": [
+          "missing-ipc-binding"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M04",
+        "category": "missing-ipc-binding",
+        "detected": true,
+        "actualCategories": [
+          "missing-ipc-binding"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M05",
+        "category": "mismatched-key",
+        "detected": true,
+        "actualCategories": [
+          "mismatched-key"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M06",
+        "category": "mismatched-key",
+        "detected": true,
+        "actualCategories": [
+          "mismatched-key"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M07",
+        "category": "inverted-value",
+        "detected": true,
+        "actualCategories": [
+          "inverted-value"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M08",
+        "category": "inverted-value",
+        "detected": true,
+        "actualCategories": [
+          "inverted-value"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M09",
+        "category": "lost-false",
+        "detected": true,
+        "actualCategories": [
+          "lost-false"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M10",
+        "category": "lost-false",
+        "detected": true,
+        "actualCategories": [
+          "lost-false"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M11",
+        "category": "stale-load-overrides-recent-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-load-overrides-recent-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 360
+      },
+      {
+        "id": "M12",
+        "category": "stale-load-overrides-recent-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-load-overrides-recent-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 360
+      },
+      {
+        "id": "M13",
+        "category": "changed-default",
+        "detected": true,
+        "actualCategories": [
+          "changed-default"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M14",
+        "category": "changed-default",
+        "detected": true,
+        "actualCategories": [
+          "changed-default"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M15",
+        "category": "environment-override",
+        "detected": true,
+        "actualCategories": [
+          "environment-override"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M16",
+        "category": "environment-override",
+        "detected": true,
+        "actualCategories": [
+          "environment-override"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M17",
+        "category": "hidden-gate",
+        "detected": true,
+        "actualCategories": [
+          "hidden-gate"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M18",
+        "category": "hidden-gate",
+        "detected": true,
+        "actualCategories": [
+          "hidden-gate"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M19",
+        "category": "ignored-runtime-read",
+        "detected": true,
+        "actualCategories": [
+          "ignored-runtime-read"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M20",
+        "category": "ignored-runtime-read",
+        "detected": true,
+        "actualCategories": [
+          "ignored-runtime-read"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M21",
+        "category": "stale-ui-after-failed-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-ui-after-failed-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M22",
+        "category": "stale-ui-after-failed-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-ui-after-failed-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M23",
+        "category": "orphaned-duplicate-setting",
+        "detected": true,
+        "actualCategories": [
+          "orphaned-duplicate-setting"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 361
+      },
+      {
+        "id": "M24",
+        "category": "orphaned-duplicate-setting",
+        "detected": true,
+        "actualCategories": [
+          "orphaned-duplicate-setting"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 361
+      },
+      {
+        "id": "M25",
+        "category": "missing-config-write",
+        "detected": true,
+        "actualCategories": [
+          "missing-config-write"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 355
+      },
+      {
+        "id": "M26",
+        "category": "missing-config-write",
+        "detected": true,
+        "actualCategories": [
+          "missing-config-write"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 355
+      },
+      {
+        "id": "M27",
+        "category": "unknown-dynamic",
+        "detected": true,
+        "actualCategories": [],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M28",
+        "category": "unknown-dynamic",
+        "detected": true,
+        "actualCategories": [],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M29",
+        "category": "no-op-handler",
+        "detected": true,
+        "actualCategories": [
+          "no-op-handler"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 180,
+        "brokenEdges": 354
+      },
+      {
+        "id": "M30",
+        "category": "missing-ipc-binding",
+        "detected": true,
+        "actualCategories": [
+          "missing-ipc-binding"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M31",
+        "category": "inverted-value",
+        "detected": true,
+        "actualCategories": [
+          "inverted-value"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M32",
+        "category": "lost-false",
+        "detected": true,
+        "actualCategories": [
+          "lost-false"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M33",
+        "category": "changed-default",
+        "detected": true,
+        "actualCategories": [
+          "changed-default"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 358
+      },
+      {
+        "id": "M34",
+        "category": "stale-ui-after-failed-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-ui-after-failed-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M35",
+        "category": "orphaned-duplicate-setting",
+        "detected": true,
+        "actualCategories": [
+          "orphaned-duplicate-setting"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 361
+      },
+      {
+        "id": "M36",
+        "category": "missing-config-write",
+        "detected": true,
+        "actualCategories": [
+          "missing-config-write"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 355
+      }
+    ],
+    "failures": [],
+    "metrics": {
+      "precision": 1,
+      "recall": 1,
+      "perCategory": {
+        "changed-default": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "environment-override": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "hidden-gate": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "ignored-runtime-read": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "inverted-value": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "lost-false": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "mismatched-key": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "missing-config-write": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "missing-ipc-binding": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "no-op-handler": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "orphaned-duplicate-setting": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "stale-load-overrides-recent-save": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "stale-ui-after-failed-save": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "unknown-dynamic": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 1
+        }
+      }
+    },
+    "timings": {
+      "coldMs": 55.290007,
+      "warmMs": 28.686585999999977
+    },
+    "memory": {
+      "rss": 177143808,
+      "heapTotal": 82391040,
+      "heapUsed": 54052456,
+      "external": 2681423,
+      "arrayBuffers": 171682
+    },
+    "base": {
+      "stats": {
+        "nodeCount": 183,
+        "edgeCount": 358,
+        "findingCount": 12,
+        "provenCount": 0,
+        "inferredCount": 0,
+        "unknownCount": 0,
+        "conditionalCount": 10,
+        "unreachableCount": 0,
+        "dynamicCount": 2,
+        "contradictedCount": 0
+      },
+      "actionableCategories": [],
+      "unknownCategories": [
+        "unknown-dynamic",
+        "unknown-dynamic"
+      ],
+      "truthTables": [
+        {
+          "file": "src/renderer/Advanced.tsx",
+          "flags": [
+            "attachmentTransfer",
+            "offlineContainer",
+            "localHostPermission"
+          ],
+          "rows": 8,
+          "truncated": false,
+          "inactiveDependencies": [],
+          "bypassOrFallback": false
+        },
+        {
+          "file": "src/renderer/AlternateDetection.tsx",
+          "flags": [
+            "alternateDetection"
+          ],
+          "rows": 2,
+          "truncated": false,
+          "inactiveDependencies": [],
+          "bypassOrFallback": false
+        },
+        {
+          "file": "src/renderer/App.tsx",
+          "flags": [
+            "detection",
+            "liveExecution",
+            "approvalRequired",
+            "singleTurn"
+          ],
+          "rows": 16,
+          "truncated": false,
+          "inactiveDependencies": [],
+          "bypassOrFallback": false
+        }
+      ]
+    }
+  },
+  "renamed": {
+    "renamed": true,
+    "mutations": [
+      {
+        "id": "M01",
+        "category": "no-op-handler",
+        "detected": true,
+        "actualCategories": [
+          "no-op-handler"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 180,
+        "brokenEdges": 353
+      },
+      {
+        "id": "M02",
+        "category": "no-op-handler",
+        "detected": true,
+        "actualCategories": [
+          "no-op-handler"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 180,
+        "brokenEdges": 353
+      },
+      {
+        "id": "M03",
+        "category": "missing-ipc-binding",
+        "detected": true,
+        "actualCategories": [
+          "missing-ipc-binding"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M04",
+        "category": "missing-ipc-binding",
+        "detected": true,
+        "actualCategories": [
+          "missing-ipc-binding"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M05",
+        "category": "mismatched-key",
+        "detected": true,
+        "actualCategories": [
+          "mismatched-key"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M06",
+        "category": "mismatched-key",
+        "detected": true,
+        "actualCategories": [
+          "mismatched-key"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M07",
+        "category": "inverted-value",
+        "detected": true,
+        "actualCategories": [
+          "inverted-value"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M08",
+        "category": "inverted-value",
+        "detected": true,
+        "actualCategories": [
+          "inverted-value"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M09",
+        "category": "lost-false",
+        "detected": true,
+        "actualCategories": [
+          "lost-false"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M10",
+        "category": "lost-false",
+        "detected": true,
+        "actualCategories": [
+          "lost-false"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M11",
+        "category": "stale-load-overrides-recent-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-load-overrides-recent-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 359
+      },
+      {
+        "id": "M12",
+        "category": "stale-load-overrides-recent-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-load-overrides-recent-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 359
+      },
+      {
+        "id": "M13",
+        "category": "changed-default",
+        "detected": true,
+        "actualCategories": [
+          "changed-default"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M14",
+        "category": "changed-default",
+        "detected": true,
+        "actualCategories": [
+          "changed-default"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M15",
+        "category": "environment-override",
+        "detected": true,
+        "actualCategories": [
+          "environment-override"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 355
+      },
+      {
+        "id": "M16",
+        "category": "environment-override",
+        "detected": true,
+        "actualCategories": [
+          "environment-override"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 355
+      },
+      {
+        "id": "M17",
+        "category": "hidden-gate",
+        "detected": true,
+        "actualCategories": [
+          "hidden-gate"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M18",
+        "category": "hidden-gate",
+        "detected": true,
+        "actualCategories": [
+          "hidden-gate"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M19",
+        "category": "ignored-runtime-read",
+        "detected": true,
+        "actualCategories": [
+          "ignored-runtime-read"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M20",
+        "category": "ignored-runtime-read",
+        "detected": true,
+        "actualCategories": [
+          "ignored-runtime-read"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M21",
+        "category": "stale-ui-after-failed-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-ui-after-failed-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M22",
+        "category": "stale-ui-after-failed-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-ui-after-failed-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M23",
+        "category": "orphaned-duplicate-setting",
+        "detected": true,
+        "actualCategories": [
+          "orphaned-duplicate-setting"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 360
+      },
+      {
+        "id": "M24",
+        "category": "orphaned-duplicate-setting",
+        "detected": true,
+        "actualCategories": [
+          "orphaned-duplicate-setting"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 360
+      },
+      {
+        "id": "M25",
+        "category": "missing-config-write",
+        "detected": true,
+        "actualCategories": [
+          "missing-config-write"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 354
+      },
+      {
+        "id": "M26",
+        "category": "missing-config-write",
+        "detected": true,
+        "actualCategories": [
+          "missing-config-write"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 354
+      },
+      {
+        "id": "M27",
+        "category": "unknown-dynamic",
+        "detected": true,
+        "actualCategories": [],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 355
+      },
+      {
+        "id": "M28",
+        "category": "unknown-dynamic",
+        "detected": true,
+        "actualCategories": [],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 355
+      },
+      {
+        "id": "M29",
+        "category": "no-op-handler",
+        "detected": true,
+        "actualCategories": [
+          "no-op-handler"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 180,
+        "brokenEdges": 353
+      },
+      {
+        "id": "M30",
+        "category": "missing-ipc-binding",
+        "detected": true,
+        "actualCategories": [
+          "missing-ipc-binding"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M31",
+        "category": "inverted-value",
+        "detected": true,
+        "actualCategories": [
+          "inverted-value"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M32",
+        "category": "lost-false",
+        "detected": true,
+        "actualCategories": [
+          "lost-false"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M33",
+        "category": "changed-default",
+        "detected": true,
+        "actualCategories": [
+          "changed-default"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 183,
+        "brokenEdges": 357
+      },
+      {
+        "id": "M34",
+        "category": "stale-ui-after-failed-save",
+        "detected": true,
+        "actualCategories": [
+          "stale-ui-after-failed-save"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 356
+      },
+      {
+        "id": "M35",
+        "category": "orphaned-duplicate-setting",
+        "detected": true,
+        "actualCategories": [
+          "orphaned-duplicate-setting"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 184,
+        "brokenEdges": 360
+      },
+      {
+        "id": "M36",
+        "category": "missing-config-write",
+        "detected": true,
+        "actualCategories": [
+          "missing-config-write"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 182,
+        "brokenEdges": 354
+      }
+    ],
+    "failures": [],
+    "metrics": {
+      "precision": 1,
+      "recall": 1,
+      "perCategory": {
+        "changed-default": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "environment-override": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "hidden-gate": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "ignored-runtime-read": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "inverted-value": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "lost-false": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "mismatched-key": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "missing-config-write": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "missing-ipc-binding": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "no-op-handler": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "orphaned-duplicate-setting": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "stale-load-overrides-recent-save": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "stale-ui-after-failed-save": {
+          "mutations": 3,
+          "truePositives": 3,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 0
+        },
+        "unknown-dynamic": {
+          "mutations": 2,
+          "truePositives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "unknownRate": 1
+        }
+      }
+    },
+    "timings": {
+      "coldMs": 13.899329999999736,
+      "warmMs": 13.984652000000096
+    },
+    "memory": {
+      "rss": 197459968,
+      "heapTotal": 93745152,
+      "heapUsed": 64919072,
+      "external": 2677239,
+      "arrayBuffers": 167458
+    },
+    "base": {
+      "stats": {
+        "nodeCount": 183,
+        "edgeCount": 357,
+        "findingCount": 12,
+        "provenCount": 0,
+        "inferredCount": 0,
+        "unknownCount": 0,
+        "conditionalCount": 10,
+        "unreachableCount": 0,
+        "dynamicCount": 2,
+        "contradictedCount": 0
+      },
+      "actionableCategories": [],
+      "unknownCategories": [
+        "unknown-dynamic",
+        "unknown-dynamic"
+      ],
+      "truthTables": [
+        {
+          "file": "src/renderer/Advanced.tsx",
+          "flags": [
+            "eta",
+            "theta",
+            "iota"
+          ],
+          "rows": 8,
+          "truncated": false,
+          "inactiveDependencies": [],
+          "bypassOrFallback": false
+        },
+        {
+          "file": "src/renderer/AlternateDetection.tsx",
+          "flags": [
+            "alternateAlpha"
+          ],
+          "rows": 2,
+          "truncated": false,
+          "inactiveDependencies": [],
+          "bypassOrFallback": false
+        },
+        {
+          "file": "src/renderer/App.tsx",
+          "flags": [
+            "alpha",
+            "beta",
+            "gamma",
+            "delta"
+          ],
+          "rows": 16,
+          "truncated": false,
+          "inactiveDependencies": [],
+          "bypassOrFallback": false
+        }
+      ]
+    }
+  },
+  "negativeEvidence": {
+    "correctFixtureActionableFindings": 0,
+    "correctFixtureUnknownCategories": [
+      "unknown-dynamic",
+      "unknown-dynamic"
+    ]
+  },
+  "failures": []
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controltrace.local/schemas/runtime-jsonl.schema.json",
+  "title": "ControlTrace runtime JSONL stream",
+  "type": "array",
+  "items": { "$ref": "./runtime-event.schema.json" }
+}

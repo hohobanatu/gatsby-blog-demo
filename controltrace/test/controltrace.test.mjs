@@ -1,0 +1,192 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import {
+  analyze,
+  diffSnapshots,
+  reportToHtml,
+  reportToJsonl
+} from '../dist/index.js';
+import { fixtureRoot, runMutationSuite } from './suite.mjs';
+
+const packageRoot = fileURLToPath(new URL('../', import.meta.url));
+
+test('independent oracle: correct controls, 36 mutations, and renamed controls', async () => {
+  const original = await runMutationSuite();
+  const renamed = await runMutationSuite({ renamed: true });
+  assert.equal(original.mutations.length, 36);
+  assert.equal(renamed.mutations.length, 36);
+  assert.deepEqual(original.failures, []);
+  assert.deepEqual(renamed.failures, []);
+  assert.deepEqual(original.base.actionableCategories, []);
+  assert.deepEqual(renamed.base.actionableCategories, []);
+  const planningTable = original.base.truthTables.find((table) => table.flags.length === 4);
+  assert.equal(planningTable.rows, 16);
+  assert.deepEqual(planningTable.inactiveDependencies, []);
+  assert.equal(planningTable.bypassOrFallback, false);
+  assert.ok(original.metrics.recall >= 0.99);
+  assert.ok(renamed.metrics.recall >= 0.99);
+  assert.ok(original.metrics.precision >= 0.99);
+  assert.ok(renamed.metrics.precision >= 0.99);
+  const results = {
+    schemaVersion: 'controltrace-verification/1',
+    generatedBy: 'node --test test/controltrace.test.mjs',
+    original,
+    renamed,
+    negativeEvidence: {
+      correctFixtureActionableFindings: original.base.actionableCategories.length,
+      correctFixtureUnknownCategories: original.base.unknownCategories
+    },
+    failures: [...original.failures, ...renamed.failures]
+  };
+  await mkdir(path.join(packageRoot, 'verification'), { recursive: true });
+  await writeFile(path.join(packageRoot, 'verification/results.json'), JSON.stringify(results, null, 2) + '\n');
+});
+
+test('runtime JSONL needs a positive witness and a negative control', async () => {
+  const report = await analyze(fixtureRoot);
+  const event = (sequence, permissionDecision, effect, session = 'session-a') => JSON.stringify({
+    session,
+    task: 'synthetic-task',
+    operation: 'run-planning',
+    sequence,
+    component: 'detection',
+    settingKey: 'planning.detection',
+    requested: true,
+    effective: true,
+    permissionDecision,
+    effect
+  });
+  const verified = await analyze(fixtureRoot, {
+    runtimeJsonl: [event(1, 'allow', 'executed'), event(2, 'deny', 'blocked')].join('\n')
+  });
+  assert.equal(verified.runtimeCorrelation.behavioralVerification, 'verified');
+  assert.equal(verified.runtimeCorrelation.positiveWitnessIds.length, 1);
+  assert.equal(verified.runtimeCorrelation.negativeControlIds.length, 1);
+
+  const savedOnly = await analyze(fixtureRoot, { runtimeJsonl: event(1, 'allow', 'saved') });
+  assert.equal(savedOnly.runtimeCorrelation.behavioralVerification, 'unverified');
+  assert.equal(savedOnly.runtimeCorrelation.positiveWitnessIds.length, 0);
+
+  const lostAndDuplicate = await analyze(fixtureRoot, {
+    runtimeJsonl: [event(1, 'allow', 'executed'), event(1, 'allow', 'executed'), event(3, 'deny', 'blocked'), event(4, 'deny', 'blocked', 'session-b')].join('\n')
+  });
+  assert.equal(lostAndDuplicate.runtimeCorrelation.correlatedEventCount, 3);
+  assert.ok(lostAndDuplicate.runtimeCorrelation.lostEventCount >= 1);
+  assert.equal(lostAndDuplicate.runtimeCorrelation.sessions, 2);
+  assert.equal(lostAndDuplicate.runtimeCorrelation.outOfOrderCount, 0);
+  const outOfOrder = await analyze(fixtureRoot, { runtimeJsonl: [event(2, 'allow', 'executed'), event(1, 'deny', 'blocked')].join('\n') });
+  assert.equal(outOfOrder.runtimeCorrelation.outOfOrderCount, 1);
+  assert.equal(outOfOrder.runtimeCorrelation.behavioralVerification, 'unverified');
+  assert.ok(report.nodes.length > 0);
+});
+
+test('inventory caps, cancellation, and external symlink rejection', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'controltrace-inventory-'));
+  const outside = await mkdtemp(path.join(tmpdir(), 'controltrace-outside-'));
+  try {
+    await writeFile(path.join(root, 'a.ts'), 'export const a = 1;\n');
+    await writeFile(path.join(root, 'b.ts'), 'export const b = 2;\n');
+    await writeFile(path.join(outside, 'secret.ts'), 'export const secret = true;\n');
+    const { symlink } = await import('node:fs/promises');
+    await symlink(path.join(outside, 'secret.ts'), path.join(root, 'escape.ts'));
+    const capped = await analyze(root, { maxFiles: 1 });
+    assert.equal(capped.target.truncated, true);
+    const boundary = await analyze(root, { maxFiles: 10 });
+    assert.ok(boundary.target.issues.some((issue) => issue.kind === 'external-symlink'));
+    const controller = new AbortController();
+    controller.abort();
+    const cancelled = await analyze(root, { signal: controller.signal });
+    assert.equal(cancelled.target.cancelled, true);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+    await rm(outside, { recursive: true, force: true });
+  }
+});
+
+test('HTML escaping, snapshot suppressions, and compact CLI responses', async () => {
+  const report = await analyze(fixtureRoot);
+  const hostile = structuredClone(report);
+  hostile.findings.push({
+    ...hostile.findings[0],
+    id: 'hostile-finding',
+    message: '<script>alert(1)</script>',
+    ref: { file: '<img src=x onerror=alert(1)>', line: 1, column: 1 }
+  });
+  const html = reportToHtml(hostile);
+  assert.ok(!html.includes('<script>alert(1)</script>'));
+  assert.ok(!html.includes('<img src=x'));
+
+  const before = structuredClone(report);
+  const after = structuredClone(report);
+  after.findings.push({ ...hostile.findings.at(-1), id: 'new-finding' });
+  const suppressionPath = path.join(await mkdtemp(path.join(tmpdir(), 'controltrace-suppression-')), 'suppressions.json');
+  await writeFile(suppressionPath, JSON.stringify({
+    schemaVersion: 'controltrace-suppressions/1',
+    suppressions: [
+      { findingId: 'new-finding', rationale: 'Known synthetic case', expires: '2999-01-01T00:00:00.000Z' },
+      { findingId: 'old-finding', rationale: 'Expired', expires: '2000-01-01T00:00:00.000Z' }
+    ]
+  }));
+  const diff = diffSnapshots(before, after, await readFile(suppressionPath, 'utf8'), new Date());
+  assert.equal(diff.added.length, 0);
+  assert.deepEqual(diff.suppressed, ['new-finding']);
+  assert.deepEqual(diff.expiredSuppressions, ['old-finding']);
+
+  const cli = spawnSync(process.execPath, [path.join(packageRoot, 'dist/cli.js'), 'analyze', fixtureRoot, '--max-bytes', '100'], { encoding: 'utf8' });
+  assert.equal(cli.status, 3);
+  assert.ok(Buffer.byteLength(cli.stdout) <= 100);
+  const tiny = spawnSync(process.execPath, [path.join(packageRoot, 'dist/cli.js'), 'analyze', fixtureRoot, '--max-bytes', '1'], { encoding: 'utf8' });
+  assert.equal(tiny.status, 3);
+  assert.ok(Buffer.byteLength(tiny.stdout) <= 1);
+  assert.ok(reportToJsonl(report).every((line) => !line.includes('\n')));
+});
+
+test('aliases, re-exports, optional chaining, partial updates, switches, and redaction', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'controltrace-features-'));
+  const write = async (relative, text) => {
+    const destination = path.join(root, relative);
+    await mkdir(path.dirname(destination), { recursive: true });
+    await writeFile(destination, text);
+  };
+  try {
+    await write('tsconfig.json', JSON.stringify({ compilerOptions: { baseUrl: '.', paths: { '@/*': ['src/*'] } } }));
+    await write('src/config.ts', 'export const config = { set(key: string, value: unknown) { return value; }, get(key: string, fallback?: unknown) { return fallback; }, update(values: Record<string, unknown>) { return values; }, load() { return undefined; } };\n');
+    await write('src/index.ts', "export { config } from '@/config';\n");
+    await write('src/preload.ts', "import { contextBridge, ipcRenderer } from 'electron';\ncontextBridge.exposeInMainWorld('api', { setValue: (value: boolean) => ipcRenderer.invoke('channel', value) });\n");
+    await write('src/main.ts', "import { ipcMain } from 'electron';\nimport { config } from '@/config';\nipcMain.handle('channel', async (_event, value: boolean) => { config.update({ 'feature.flag': value }); });\n");
+    await write('src/renderer.tsx', "import { useState } from 'react';\nexport function View() { const [renamed, setRenamed] = useState(true); const handler = async (value: boolean) => { setRenamed(value); await window?.api?.setValue?.(value); }; return <button onClick={() => handler(true)} />; }\n");
+    await write('src/runtime.ts', "import { config } from '@/config';\nexport function runtime() { const flag = config.get('feature.flag', true); switch (flag) { case true: return { effect: 'on' }; default: return { effect: 'off' }; } }\n");
+    const report = await analyze(root);
+    const roles = new Set(report.nodes.map((node) => node.role));
+    for (const role of ['ui-call', 'preload-method', 'ipc-handle', 'config-write', 'runtime-read', 'runtime-branch']) assert.ok(roles.has(role), role);
+    assert.ok(report.nodes.some((node) => node.role === 'runtime-branch' && node.symbol === 'switch'));
+    assert.ok(report.edges.some((edge) => edge.kind === 're-export'));
+    assert.ok(report.edges.some((edge) => edge.kind === 'execution-branch'));
+    assert.ok(!report.findings.some((finding) => finding.category === 'no-op-handler'));
+    const serialized = JSON.stringify(report);
+    assert.ok(!serialized.includes('feature.flag'));
+    assert.ok(!serialized.includes("'channel'"));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test('large unrelated inventories remain partial and bounded', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'controltrace-large-'));
+  try {
+    for (let index = 0; index < 40; index += 1) {
+      await writeFile(path.join(root, `unrelated-${index}.ts`), `export const value${index} = ${index};\n`);
+    }
+    const report = await analyze(root, { maxFiles: 5 });
+    assert.equal(report.target.filesAnalyzed, 5);
+    assert.equal(report.target.truncated, true);
+    assert.ok(report.stats.nodeCount > 0);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

@@ -1,0 +1,14 @@
+# JSONL and schemas
+
+`evidence.jsonl` contains one compact JSON object per line with `type` equal to `node`, `edge`, `finding`, `truth-table`, `runtime-correlation`, or `summary`.
+
+Synthetic runtime input uses one event per line. See the [README example](../README.md#synthetic-runtime-jsonl) and `schemas/runtime-event.schema.json`.
+
+Schemas:
+
+- `schemas/report.schema.json`: analysis report.
+- `schemas/runtime-event.schema.json`: one runtime event.
+- `schemas/runtime-jsonl.schema.json`: array form of runtime events for tooling that needs an array.
+- `schemas/patterns.schema.json`: declarative analyzer configuration.
+
+The CLI does not require a schema validator at runtime. Consumers can validate saved reports and event streams with any JSON Schema 2020-12 validator.

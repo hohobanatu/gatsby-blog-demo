@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controltrace.local/schemas/report.schema.json",
+  "title": "ControlTrace analysis report",
+  "type": "object",
+  "required": ["schemaVersion", "tool", "target", "tsConfig", "nodes", "edges", "findings", "truthTables", "stats"],
+  "properties": {
+    "schemaVersion": { "const": "controltrace-report/1" },
+    "tool": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": { "name": { "const": "ControlTrace" }, "version": { "const": "1.0.0" } }
+    },
+    "target": {
+      "type": "object",
+      "required": ["root", "filesInventoried", "filesAnalyzed", "truncated", "cancelled", "issues"],
+      "properties": {
+        "root": { "type": "string" },
+        "filesInventoried": { "type": "integer", "minimum": 0 },
+        "filesAnalyzed": { "type": "integer", "minimum": 0 },
+        "truncated": { "type": "boolean" },
+        "cancelled": { "type": "boolean" },
+        "issues": { "type": "array", "items": { "type": "object", "required": ["kind", "path"], "properties": { "kind": { "type": "string" }, "path": { "type": "string" } } } }
+      }
+    },
+    "tsConfig": {
+      "type": "object",
+      "required": ["found", "paths", "resolvedModules"],
+      "properties": {
+        "found": { "type": "boolean" },
+        "baseUrl": { "type": "string" },
+        "paths": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } },
+        "resolvedModules": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "symbol", "ref", "confidence", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string" },
+          "symbol": { "type": "string" },
+          "ref": { "$ref": "#/$defs/sourceRef" },
+          "confidence": { "enum": ["high", "medium", "low"] },
+          "status": { "$ref": "#/$defs/status" },
+          "literalHash": { "type": "string" },
+          "boundName": { "type": "string" },
+          "setterName": { "type": "string" },
+          "defaultValue": { "type": ["boolean", "number", "string"] }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "kind", "symbol", "ref", "confidence", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "kind": { "type": "string" },
+          "symbol": { "type": "string" },
+          "ref": { "$ref": "#/$defs/sourceRef" },
+          "confidence": { "enum": ["high", "medium", "low"] },
+          "status": { "$ref": "#/$defs/status" }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "status", "classification", "confidence", "message", "recommendedTest", "chain", "shortestBrokenChain", "evidenceIds", "ref"],
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "type": "string" },
+          "status": { "$ref": "#/$defs/status" },
+          "classification": { "enum": ["genuine-bug", "intentionally-disabled", "feature-gated", "superseded", "restart-required", "unknown"] },
+          "confidence": { "enum": ["high", "medium", "low"] },
+          "message": { "type": "string" },
+          "recommendedTest": { "type": "string" },
+          "chain": { "type": "array", "items": { "type": "string" } },
+          "shortestBrokenChain": { "type": "array", "items": { "type": "string" } },
+          "evidenceIds": { "type": "array", "items": { "type": "string" } },
+          "ref": { "$ref": "#/$defs/sourceRef" }
+        }
+      }
+    },
+    "truthTables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "flags", "truncated", "rows", "inactiveDependencies", "bypassOrFallback", "staleDisplayedState"],
+        "properties": {
+          "id": { "type": "string" },
+          "file": { "type": "string" },
+          "flags": { "type": "array", "items": { "type": "string" } },
+          "truncated": { "type": "boolean" },
+          "rows": { "type": "array" },
+          "inactiveDependencies": { "type": "array", "items": { "type": "string" } },
+          "bypassOrFallback": { "type": "boolean" },
+          "staleDisplayedState": { "type": "boolean" }
+        }
+      }
+    },
+    "runtimeCorrelation": {
+      "type": "object",
+      "required": ["behavioralVerification", "positiveWitnessIds", "negativeControlIds", "correlatedEventCount", "lostEventCount", "outOfOrderCount", "sessions", "reason"],
+      "properties": {
+        "behavioralVerification": { "enum": ["verified", "unverified"] },
+        "positiveWitnessIds": { "type": "array", "items": { "type": "string" } },
+        "negativeControlIds": { "type": "array", "items": { "type": "string" } },
+        "correlatedEventCount": { "type": "integer", "minimum": 0 },
+        "lostEventCount": { "type": "integer", "minimum": 0 },
+        "outOfOrderCount": { "type": "integer", "minimum": 0 },
+        "sessions": { "type": "integer", "minimum": 0 },
+        "reason": { "type": "string" }
+      }
+    },
+    "stats": { "type": "object" }
+  },
+  "$defs": {
+    "sourceRef": {
+      "type": "object",
+      "required": ["file", "line", "column"],
+      "properties": { "file": { "type": "string" }, "line": { "type": "integer", "minimum": 1 }, "column": { "type": "integer", "minimum": 1 } }
+    },
+    "status": { "enum": ["proven", "inferred", "unknown", "conditional", "unreachable", "dynamic", "contradicted"] }
+  }
+}

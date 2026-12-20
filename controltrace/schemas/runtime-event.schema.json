@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controltrace.local/schemas/runtime-event.schema.json",
+  "title": "Synthetic ControlTrace runtime event",
+  "type": "object",
+  "required": ["session", "task", "operation", "sequence", "component", "settingKey", "requested", "effective", "permissionDecision", "effect"],
+  "properties": {
+    "session": { "type": "string" },
+    "task": { "type": "string" },
+    "operation": { "type": "string" },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "component": { "type": "string" },
+    "settingKey": { "type": "string" },
+    "requested": {},
+    "effective": {},
+    "permissionDecision": { "enum": ["allow", "deny", "unknown"] },
+    "effect": { "type": "string" },
+    "timestamp": { "type": "string" }
+  }
+}
