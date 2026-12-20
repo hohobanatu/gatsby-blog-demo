@@ -3,7 +3,7 @@
   "$id": "https://controltrace.local/schemas/patterns.schema.json",
   "title": "ControlTrace declarative patterns",
   "type": "object",
-  "required": ["schemaVersion", "stateHooks", "callPatterns", "defaultIgnores", "supersededPattern", "maxTruthTableFlags", "maxFiles", "maxResponseBytes"],
+  "required": ["schemaVersion", "stateHooks", "callPatterns", "defaultIgnores", "supersededPattern", "maxTruthTableFlags", "maxFiles", "maxSemanticReferences", "maxFunctionSummaries", "maxResponseBytes"],
   "properties": {
     "schemaVersion": { "const": "controltrace-patterns/1" },
     "stateHooks": { "type": "array", "items": { "type": "string" } },
@@ -19,6 +19,8 @@
     "supersededPattern": { "type": "string" },
     "maxTruthTableFlags": { "type": "integer", "minimum": 1, "maximum": 8 },
     "maxFiles": { "type": "integer", "minimum": 1 },
+    "maxSemanticReferences": { "type": "integer", "minimum": 1 },
+    "maxFunctionSummaries": { "type": "integer", "minimum": 1 },
     "maxResponseBytes": { "type": "integer", "minimum": 1 }
   }
 }

@@ -18,6 +18,11 @@ export async function loadPatterns(configPath?: string): Promise<PatternsConfig>
     new RegExp(rule.regex);
   }
   new RegExp(parsed.supersededPattern);
+  parsed.maxSemanticReferences ??= 5000;
+  parsed.maxFunctionSummaries ??= 2000;
+  if (parsed.maxSemanticReferences <= 0 || parsed.maxFunctionSummaries <= 0) {
+    throw new Error('Semantic analysis limits must be positive.');
+  }
   return parsed;
 }
 

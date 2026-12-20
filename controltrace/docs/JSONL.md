@@ -2,7 +2,7 @@
 
 `evidence.jsonl` contains one compact JSON object per line with `type` equal to `node`, `edge`, `finding`, `truth-table`, `runtime-correlation`, or `summary`.
 
-Synthetic runtime input uses one event per line. See the [README example](../README.md#synthetic-runtime-jsonl) and `schemas/runtime-event.schema.json`.
+Synthetic runtime input uses one event per line. See the [README example](../README.md#synthetic-runtime-jsonl) and `schemas/runtime-event.schema.json`. Events may include `evidenceEdgeId` to require an explicit static edge. Correlation reports edge correlation count, requested/effective value mismatches, unknown edge IDs, lost events, and out-of-order sequences separately.
 
 Schemas:
 

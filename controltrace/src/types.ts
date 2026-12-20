@@ -88,6 +88,9 @@ export interface RuntimeCorrelation {
   positiveWitnessIds: string[];
   negativeControlIds: string[];
   correlatedEventCount: number;
+  edgeCorrelationCount: number;
+  valueMismatchCount: number;
+  unknownEdgeCount: number;
   lostEventCount: number;
   outOfOrderCount: number;
   sessions: number;
@@ -95,7 +98,7 @@ export interface RuntimeCorrelation {
 }
 
 export interface InventoryIssue {
-  kind: 'external-symlink' | 'symlink-skipped' | 'traversal-capped' | 'cancelled';
+  kind: 'external-symlink' | 'symlink-skipped' | 'traversal-capped' | 'semantic-capped' | 'cancelled';
   path: string;
 }
 
@@ -154,6 +157,8 @@ export interface PatternsConfig {
   supersededPattern: string;
   maxTruthTableFlags: number;
   maxFiles: number;
+  maxSemanticReferences: number;
+  maxFunctionSummaries: number;
   maxResponseBytes: number;
 }
 
@@ -176,6 +181,7 @@ export interface RuntimeEvent {
   effective: unknown;
   permissionDecision: 'allow' | 'deny' | 'unknown';
   effect: string;
+  evidenceEdgeId?: string;
   timestamp?: string;
 }
 

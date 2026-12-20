@@ -47,5 +47,7 @@
   "supersededPattern": "legacy|superseded|deprecated",
   "maxTruthTableFlags": 4,
   "maxFiles": 2000,
+  "maxSemanticReferences": 5000,
+  "maxFunctionSummaries": 2000,
   "maxResponseBytes": 65536
 }

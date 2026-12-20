@@ -7,6 +7,9 @@
 - Add SARIF 2.1.0 output and CLI support.
 - Add F1 and discrimination-rate oracle metrics and primary-source research documentation.
 - Add contributor, security, and release documentation.
+- Add interprocedural function summaries and wrapper data-flow edges.
+- Strengthen runtime correlation with value consistency and explicit evidence-edge IDs.
+- Add semantic-reference/function-summary caps and scalability regression tests.
 
 ## 1.0.0
 

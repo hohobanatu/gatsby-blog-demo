@@ -4,7 +4,7 @@ ControlTrace’s improvements are based on primary technical sources rather than
 
 ## TypeScript semantic analysis
 
-The [TypeScript Compiler API guide](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API) distinguishes a whole-application `Program`, its `TypeChecker`, symbols, and types. ControlTrace now creates a no-emit `Program` for the inventoried sources and records `semantic-reference` and `semantic-declaration` edges. This helps with aliases, re-exports, and renamed declarations while preserving the workspace boundary. It does not claim full whole-program or interprocedural verification.
+The [TypeScript Compiler API guide](https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API) distinguishes a whole-application `Program`, its `TypeChecker`, symbols, and types. ControlTrace creates a no-emit `Program` for the inventoried sources and records `semantic-reference`, `semantic-declaration`, function-summary, and data-flow edges. This helps with aliases, re-exports, renamed declarations, and wrapper implementations while preserving the workspace boundary. Semantic caps keep large graphs bounded; the analyzer still does not claim full whole-program or interprocedural value verification.
 
 ## Electron bridge and IPC security
 

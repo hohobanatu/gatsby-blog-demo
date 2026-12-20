@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   analyze,
   diffSnapshots,
+  loadPatterns,
   reportToHtml,
   reportToJsonl,
   reportToSarif
@@ -88,6 +89,28 @@ test('runtime JSONL needs a positive witness and a negative control', async () =
   const outOfOrder = await analyze(fixtureRoot, { runtimeJsonl: [event(2, 'allow', 'executed'), event(1, 'deny', 'blocked')].join('\n') });
   assert.equal(outOfOrder.runtimeCorrelation.outOfOrderCount, 1);
   assert.equal(outOfOrder.runtimeCorrelation.behavioralVerification, 'unverified');
+
+  const mismatchedPositive = JSON.parse(event(1, 'allow', 'executed'));
+  mismatchedPositive.effective = false;
+  const mismatched = await analyze(fixtureRoot, { runtimeJsonl: JSON.stringify(mismatchedPositive) });
+  assert.equal(mismatched.runtimeCorrelation.valueMismatchCount, 1);
+  assert.equal(mismatched.runtimeCorrelation.positiveWitnessIds.length, 0);
+  assert.equal(mismatched.runtimeCorrelation.behavioralVerification, 'unverified');
+
+  const edgeId = report.edges[0].id;
+  const withEdge = (sequence, permissionDecision, effect, edge = edgeId) => {
+    const value = JSON.parse(event(sequence, permissionDecision, effect));
+    value.evidenceEdgeId = edge;
+    return JSON.stringify(value);
+  };
+  const edgeVerified = await analyze(fixtureRoot, {
+    runtimeJsonl: [withEdge(1, 'allow', 'executed'), withEdge(2, 'deny', 'blocked')].join('\n')
+  });
+  assert.equal(edgeVerified.runtimeCorrelation.edgeCorrelationCount, 2);
+  assert.equal(edgeVerified.runtimeCorrelation.behavioralVerification, 'verified');
+  const unknownEdge = await analyze(fixtureRoot, { runtimeJsonl: withEdge(1, 'allow', 'executed', 'edge-not-present') });
+  assert.equal(unknownEdge.runtimeCorrelation.unknownEdgeCount, 1);
+  assert.equal(unknownEdge.runtimeCorrelation.behavioralVerification, 'unverified');
   assert.ok(report.nodes.length > 0);
 });
 
@@ -164,15 +187,20 @@ test('aliases, re-exports, optional chaining, partial updates, switches, and red
     await write('src/config.ts', 'export const config = { set(key: string, value: unknown) { return value; }, get(key: string, fallback?: unknown) { return fallback; }, update(values: Record<string, unknown>) { return values; }, load() { return undefined; } };\n');
     await write('src/index.ts', "export { config } from '@/config';\n");
     await write('src/preload.ts', "import { contextBridge, ipcRenderer } from 'electron';\ncontextBridge.exposeInMainWorld('api', { setValue: (value: boolean) => ipcRenderer.invoke('channel', value) });\n");
-    await write('src/main.ts', "import { ipcMain } from 'electron';\nimport { config } from '@/config';\nipcMain.handle('channel', async (_event, value: boolean) => { config.update({ 'feature.flag': value }); });\n");
+    await write('src/wrapper.ts', "export interface ConfigWriter { set(key: string, value: unknown): unknown; }\nexport function persist(config: ConfigWriter, key: string, value: unknown) { config.set(key, value); }\n");
+    await write('src/main.ts', "import { ipcMain } from 'electron';\nimport { config } from '@/config';\nimport { persist } from './wrapper';\nipcMain.handle('channel', async (_event, value: boolean) => { config.update({ 'feature.flag': value }); });\nipcMain.handle('channel', async (_event, value: boolean) => { persist(config, 'feature.wrapper', value); });\n");
     await write('src/renderer.tsx', "import { useState } from 'react';\nexport function View() { const [renamed, setRenamed] = useState(true); const handler = async (value: boolean) => { setRenamed(value); await window?.api?.setValue?.(value); }; return <button onClick={() => handler(true)} />; }\n");
-    await write('src/runtime.ts', "import { config } from '@/config';\nexport function runtime() { const flag = config.get('feature.flag', true); switch (flag) { case true: return { effect: 'on' }; default: return { effect: 'off' }; } }\n");
+    await write('src/runtime.ts', "import { config } from '@/config';\nexport function runtime() { const flag = config.get('feature.flag', true); const wrapped = config.get('feature.wrapper', true); switch (flag) { case true: return { effect: 'on' }; default: return { effect: 'off' }; } }\n");
     const report = await analyze(root);
     const roles = new Set(report.nodes.map((node) => node.role));
     for (const role of ['ui-call', 'preload-method', 'ipc-handle', 'config-write', 'runtime-read', 'runtime-branch']) assert.ok(roles.has(role), role);
     assert.ok(report.nodes.some((node) => node.role === 'runtime-branch' && node.symbol === 'switch'));
     assert.ok(report.edges.some((edge) => edge.kind === 're-export'));
     assert.ok(report.edges.some((edge) => edge.kind === 'execution-branch'));
+    assert.ok(report.edges.some((edge) => edge.kind === 'data-flow-call'));
+    assert.ok(report.edges.some((edge) => edge.kind === 'data-flow-write'));
+    assert.ok(report.nodes.some((node) => node.role === 'function-summary' && node.symbol === 'persist'));
+    assert.ok(!report.findings.some((finding) => finding.category === 'missing-config-write'));
     assert.ok(!report.findings.some((finding) => finding.category === 'no-op-handler'));
     const serialized = JSON.stringify(report);
     assert.ok(!serialized.includes('feature.flag'));
@@ -194,6 +222,25 @@ test('SARIF output is standards-shaped and CLI-compatible', async () => {
   const parsed = JSON.parse(cli.stdout);
   assert.equal(parsed.version, '2.1.0');
   assert.equal(parsed.runs[0].tool.driver.version, '1.0.0');
+});
+
+test('semantic analysis caps produce bounded partial reports', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'controltrace-semantic-cap-'));
+  try {
+    for (let index = 0; index < 12; index += 1) {
+      await writeFile(path.join(root, `capped-${index}.ts`), `export function f${index}() { return ${index}; }\nexport const result${index} = f${index}();\n`);
+    }
+    const config = await loadPatterns();
+    config.maxSemanticReferences = 2;
+    config.maxFunctionSummaries = 2;
+    const report = await analyze(root, { config });
+    assert.equal(report.target.truncated, true);
+    assert.ok(report.target.issues.some((issue) => issue.kind === 'semantic-capped'));
+    assert.ok(report.nodes.filter((node) => node.role === 'function-summary').length <= 2);
+    assert.ok(report.edges.filter((edge) => edge.kind === 'semantic-reference').length <= 2);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
 });
 
 test('large unrelated inventories remain partial and bounded', async () => {

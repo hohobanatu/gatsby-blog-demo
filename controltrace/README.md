@@ -2,7 +2,7 @@
 
 ControlTrace is a read-only static analyzer for React/Electron TypeScript desktop applications. It builds an evidence graph from controlled UI input through event handlers, preload bridges, IPC channels, main handlers, persistence, runtime reads, execution branches, observable effects, and reverse UI readback. It reports broken or uncertain chains instead of treating similarly named variables as proof.
 
-The analyzer uses a no-emit TypeScript `Program` and `TypeChecker` for semantic reference edges, plus structural rules for broken chains and Electron security. It never runs target npm scripts, executes target code, performs network requests during analysis, starts background services, collects telemetry, or requires Electron in the core.
+The analyzer uses a no-emit TypeScript `Program` and `TypeChecker` for semantic and interprocedural data-flow edges, plus structural rules for broken chains and Electron security. Runtime witnesses now check value consistency and optional evidence-edge IDs, and semantic analysis has explicit scale caps. It never runs target npm scripts, executes target code, performs network requests during analysis, starts background services, collects telemetry, or requires Electron in the core.
 
 ## Quick start
 
@@ -48,11 +48,11 @@ Each line is one event. Timestamps are optional; sequence numbers must be monoto
 {"session":"s1","task":"planning","operation":"run","sequence":2,"component":"detection","settingKey":"planning.detection","requested":true,"effective":false,"permissionDecision":"deny","effect":"blocked"}
 ```
 
-Behavioral verification requires both a positive effect witness and a negative permission control correlated with static evidence. A saved preference alone is never proof of effect. Missing events and invalid lines are reported as lost-event counts.
+Behavioral verification requires both a value-consistent positive effect witness and a negative permission control correlated with static evidence or an explicit `evidenceEdgeId`. A saved preference alone is never proof of effect. Missing events, invalid lines, value mismatches, unknown edges, and out-of-order sequences are reported separately.
 
 ## Declarative patterns
 
-`config/patterns.json` defines state hooks, call-expression patterns, ignored folders, superseded-control matching, traversal limits, truth-table bounds, and response limits. Patterns are data matched against TypeScript AST expression text and semantic symbols; the analyzer does not evaluate target code or pattern code. Provide another file with `--config`.
+`config/patterns.json` defines state hooks, call-expression patterns, ignored folders, superseded-control matching, traversal and semantic-analysis limits, truth-table bounds, and response limits. Patterns are data matched against TypeScript AST expression text and semantic symbols; the analyzer does not evaluate target code or pattern code. Provide another file with `--config`.
 
 ## Verification and fixtures
 
@@ -62,7 +62,7 @@ Behavioral verification requires both a positive effect witness and a negative p
 npm test
 ```
 
-Tests cover original and fully renamed controls, precision/recall/F1/discrimination/unknown rate per category, cold/warm timings, memory, node/edge counts, runtime witnesses, negative controls, Electron security cases, SARIF output, symlink escapes, cancellation, traversal caps, HTML escaping, suppressions, compact responses, and large unrelated inventories. See `docs/LIMITATIONS.md` for the boundaries of this vertical slice.
+Tests cover original and fully renamed controls, precision/recall/F1/discrimination/unknown rate per category, cold/warm timings, memory, node/edge counts, interprocedural wrapper paths, runtime value/edge witnesses, negative controls, Electron security cases, SARIF output, semantic scale caps, symlink escapes, cancellation, traversal caps, HTML escaping, suppressions, compact responses, and large unrelated inventories. See `docs/LIMITATIONS.md` for the boundaries of this vertical slice.
 
 ## Documentation
 

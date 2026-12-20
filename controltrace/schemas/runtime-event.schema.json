@@ -15,6 +15,7 @@
     "effective": {},
     "permissionDecision": { "enum": ["allow", "deny", "unknown"] },
     "effect": { "type": "string" },
+    "evidenceEdgeId": { "type": "string" },
     "timestamp": { "type": "string" }
   }
 }

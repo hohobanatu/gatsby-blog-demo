@@ -111,12 +111,15 @@
     },
     "runtimeCorrelation": {
       "type": "object",
-      "required": ["behavioralVerification", "positiveWitnessIds", "negativeControlIds", "correlatedEventCount", "lostEventCount", "outOfOrderCount", "sessions", "reason"],
+      "required": ["behavioralVerification", "positiveWitnessIds", "negativeControlIds", "correlatedEventCount", "edgeCorrelationCount", "valueMismatchCount", "unknownEdgeCount", "lostEventCount", "outOfOrderCount", "sessions", "reason"],
       "properties": {
         "behavioralVerification": { "enum": ["verified", "unverified"] },
         "positiveWitnessIds": { "type": "array", "items": { "type": "string" } },
         "negativeControlIds": { "type": "array", "items": { "type": "string" } },
         "correlatedEventCount": { "type": "integer", "minimum": 0 },
+        "edgeCorrelationCount": { "type": "integer", "minimum": 0 },
+        "valueMismatchCount": { "type": "integer", "minimum": 0 },
+        "unknownEdgeCount": { "type": "integer", "minimum": 0 },
         "lostEventCount": { "type": "integer", "minimum": 0 },
         "outOfOrderCount": { "type": "integer", "minimum": 0 },
         "sessions": { "type": "integer", "minimum": 0 },

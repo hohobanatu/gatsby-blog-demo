@@ -45,6 +45,16 @@ interface HandlerInfo {
   end: number;
 }
 
+interface FunctionInfo {
+  node: InternalNode;
+  fn: ts.Node;
+  name: string;
+  body: string;
+  file: string;
+  pos: number;
+  end: number;
+}
+
 interface TsConfigInfo {
   found: boolean;
   baseUrl?: string;
@@ -102,6 +112,10 @@ function containingFunction(node: ts.Node): ts.ArrowFunction | ts.FunctionExpres
   return undefined;
 }
 
+function isFunctionLike(node: ts.Node): node is ts.ArrowFunction | ts.FunctionExpression | ts.FunctionDeclaration | ts.MethodDeclaration {
+  return ts.isArrowFunction(node) || ts.isFunctionExpression(node) || ts.isFunctionDeclaration(node) || ts.isMethodDeclaration(node);
+}
+
 function functionName(fn: ts.Node): string | undefined {
   const parent = fn.parent;
   if (parent && ts.isVariableDeclaration(parent) && ts.isIdentifier(parent.name)) return parent.name.text;
@@ -127,9 +141,18 @@ class ExtractionBuilder {
   readonly nodes: InternalNode[] = [];
   readonly edges: EvidenceEdge[] = [];
   readonly handlers: HandlerInfo[] = [];
+  readonly functions: FunctionInfo[] = [];
   readonly sourceNodes = new Map<string, InternalNode>();
+  semanticReferenceCount = 0;
+  semanticCapReached = false;
+  functionCapReached = false;
 
-  constructor(readonly root: string, readonly checker?: ts.TypeChecker) {}
+  constructor(
+    readonly root: string,
+    readonly checker: ts.TypeChecker | undefined,
+    readonly maxSemanticReferences = 5000,
+    readonly maxFunctionSummaries = 2000
+  ) {}
 
   addNode(
     role: string,
@@ -154,6 +177,34 @@ class ExtractionBuilder {
     return node;
   }
 
+  addFunctionSummary(fn: ts.Node, sourceFile: ts.SourceFile, sourceNode: InternalNode): void {
+    if (!isFunctionLike(fn)) return;
+    const name = functionName(fn);
+    if (!name) return;
+    const file = sourceNode.ref.file;
+    const start = fn.getStart(sourceFile);
+    if (this.functions.some((candidate) => candidate.file === file && candidate.pos === start)) return;
+    if (this.functions.length >= this.maxFunctionSummaries) {
+      this.functionCapReached = true;
+      return;
+    }
+    const summary = this.addNode('function-summary', name, sourceRef(file, sourceFile.text, start), start, fn.end, {
+      boundName: name,
+      status: 'proven',
+      confidence: 'medium'
+    });
+    this.addEdge(sourceNode, summary, 'function-summary', 'proven', 'medium');
+    this.functions.push({
+      node: summary,
+      fn,
+      name,
+      body: functionBody(fn, sourceFile),
+      file,
+      pos: start,
+      end: fn.end
+    });
+  }
+
   addSemanticReference(call: ts.CallExpression, sourceNode: InternalNode): void {
     if (!this.checker) return;
     let symbol = this.checker.getSymbolAtLocation(call.expression);
@@ -174,6 +225,11 @@ class ExtractionBuilder {
     const relative = path.relative(this.root, declarationSource.fileName).replaceAll(path.sep, '/');
     const target = this.sourceNodes.get(relative);
     if (!target) return;
+    if (this.semanticReferenceCount >= this.maxSemanticReferences) {
+      this.semanticCapReached = true;
+      return;
+    }
+    this.semanticReferenceCount += 1;
     const start = declaration.getStart(declarationSource);
     const ref = sourceRef(relative, declarationSource.text, start);
     const id = evidenceId('semantic-symbol', `${relative}:${start}:${symbol.name}`);
@@ -186,6 +242,28 @@ class ExtractionBuilder {
     }
     this.addEdge(sourceNode, semantic, 'semantic-reference', 'proven', 'medium');
     this.addEdge(semantic, target, 'semantic-declaration', 'proven', 'medium');
+
+    let functionNode: ts.Node | undefined = isFunctionLike(declaration) ? declaration : undefined;
+    if (!functionNode && ts.isVariableDeclaration(declaration) && declaration.initializer && isFunctionLike(declaration.initializer)) {
+      functionNode = declaration.initializer;
+    }
+    if (!functionNode && ts.isPropertyAssignment(declaration) && isFunctionLike(declaration.initializer)) {
+      functionNode = declaration.initializer;
+    }
+    const functionStart = functionNode?.getStart(declarationSource);
+    const summary = functionNode
+      ? this.functions.find((candidate) => candidate.fn === functionNode || (candidate.file === relative && candidate.pos === functionStart))
+      : undefined;
+    if (!summary || !functionNode) return;
+    const callSource = call.getSourceFile();
+    const callStart = call.getStart(callSource);
+    const callSite = this.addNode('function-call', symbol.name, sourceRef(sourceNode.ref.file, callSource.text, callStart), callStart, call.end, {
+      boundName: symbol.name,
+      status: 'proven',
+      confidence: 'medium'
+    });
+    this.addEdge(sourceNode, callSite, 'function-call', 'proven', 'medium');
+    this.addEdge(callSite, summary.node, 'data-flow-call', 'proven', 'medium');
   }
 
   addEdge(from: InternalNode, to: InternalNode, kind: string, status: EvidenceStatus = 'proven', confidence: Confidence = 'high'): void {
@@ -209,6 +287,16 @@ function addSourceFileNodes(builder: ExtractionBuilder, inventory: InventoryResu
     const node = builder.addNode('source-file', file, { file, line: 1, column: 1 }, 0, 0, { status: 'proven' });
     builder.sourceNodes.set(file, node);
   }
+}
+
+function registerFunctionSummaries(builder: ExtractionBuilder, file: string, sourceFile: ts.SourceFile): void {
+  const sourceNode = builder.sourceNodes.get(file);
+  if (!sourceNode) return;
+  const visit = (node: ts.Node): void => {
+    if (isFunctionLike(node)) builder.addFunctionSummary(node, sourceFile, sourceNode);
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
 }
 
 function resolveModule(
@@ -321,6 +409,7 @@ function extractFile(
   const refAt = (node: ts.Node): SourceRef => sourceRef(file, text, node.getStart(sourceFile));
 
   const visit = (node: ts.Node): void => {
+    if (isFunctionLike(node)) builder.addFunctionSummary(node, sourceFile, sourceNode);
     if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
       const specifier = stringLiteral(node.moduleSpecifier);
       if (specifier) {
@@ -460,6 +549,14 @@ function extractFile(
               status: 'proven'
             });
             builder.addEdge(sourceNode, writeNode, 'config-write');
+          } else if (firstArgument) {
+            const writeNode = builder.addNode('config-write', 'set', refAt(node), node.getStart(sourceFile), node.end, {
+              rawValue: secondArgument?.getText(sourceFile) ?? '',
+              literalHash: shortHash(`expression:${firstArgument.getText(sourceFile)}`),
+              status: 'dynamic',
+              confidence: 'low'
+            });
+            builder.addEdge(sourceNode, writeNode, 'config-write', 'dynamic', 'low');
           }
           continue;
         }
@@ -576,6 +673,36 @@ function finalizeReadRoles(builder: ExtractionBuilder): void {
     const edge = builder.edges.find((candidate) => candidate.to === node.id);
     if (edge) edge.kind = handle ? 'reverse-ui-readback' : 'runtime-read';
   }
+}
+
+function addDataFlowEdges(builder: ExtractionBuilder): void {
+  for (const fn of builder.functions) {
+    for (const node of builder.nodes) {
+      if (node.ref.file !== fn.file || node.pos < fn.pos || node.end > fn.end) continue;
+      if (!['config-write', 'runtime-read', 'ui-readback', 'ui-call'].includes(node.role)) continue;
+      const kind = node.role === 'config-write' ? 'data-flow-write' : node.role === 'ui-call' ? 'data-flow-input' : 'data-flow-read';
+      builder.addEdge(fn.node, node, kind, node.status === 'dynamic' ? 'dynamic' : 'proven', node.status === 'dynamic' ? 'low' : 'medium');
+    }
+  }
+  for (const call of builder.nodes.filter((node) => node.role === 'function-call')) {
+    const handle = handleFor(call, builder.nodes);
+    if (!handle) continue;
+    call.handleId = handle.id;
+    builder.addEdge(handle, call, 'main-handler');
+  }
+}
+
+function hasDataFlowWrite(handle: InternalNode, builder: ExtractionBuilder, configWrites: InternalNode[]): boolean {
+  if (configWrites.some((write) => write.handleId === handle.id)) return true;
+  return builder.nodes
+    .filter((node) => node.role === 'function-call' && node.handleId === handle.id)
+    .some((call) => {
+      const summaryEdge = builder.edges.find((edge) => edge.from === call.id && edge.kind === 'data-flow-call');
+      if (!summaryEdge) return false;
+      return configWrites.some((write) => builder.edges.some((edge) =>
+        edge.from === summaryEdge.to && edge.kind === 'data-flow-write' && edge.to === write.id
+      ));
+    });
 }
 
 function publicNode(node: InternalNode): EvidenceNode {
@@ -700,7 +827,7 @@ function deriveFindings(builder: ExtractionBuilder, inventory: InventoryResult, 
   }
 
   for (const handle of handles) {
-    const hasPrivilegedWrite = configWrites.some((write) => write.handleId === handle.id);
+    const hasPrivilegedWrite = hasDataFlowWrite(handle, builder, configWrites);
     const validatesSender = /validateSender|senderFrame|\.sender\b/.test(handle.rawHandlerBody ?? '');
     if (hasPrivilegedWrite && !validatesSender) {
       add(finding(builder, 'missing-sender-validation', 'proven', 'genuine-bug', 'high',
@@ -741,10 +868,16 @@ function deriveFindings(builder: ExtractionBuilder, inventory: InventoryResult, 
       'The IPC channel is computed dynamically, so static channel matching is not possible.',
       recommendedTests['unknown-dynamic'] ?? 'Supply a deterministic channel at runtime.', ['preload-bridge', 'ipc-channel'], [dynamic]));
   }
+  for (const write of configWrites.filter((node) => node.status === 'dynamic')) {
+    add(finding(builder, 'unknown-dynamic', 'dynamic', 'unknown', 'low',
+      'A persistence key is computed dynamically, so static key matching is not possible.',
+      recommendedTests['unknown-dynamic'] ?? 'Supply a deterministic setting key at runtime.', ['config-write', 'persistence'], [write]));
+  }
 
   const writesByHandleAndKey = new Map<string, InternalNode[]>();
   for (const write of configWrites) {
-    const key = `${write.handleId ?? 'none'}:${write.rawKey ?? ''}`;
+    if (!write.rawKey) continue;
+    const key = `${write.handleId ?? 'none'}:${write.rawKey}`;
     const group = writesByHandleAndKey.get(key) ?? [];
     group.push(write);
     writesByHandleAndKey.set(key, group);
@@ -760,7 +893,7 @@ function deriveFindings(builder: ExtractionBuilder, inventory: InventoryResult, 
   for (const handle of handles) {
     const matchingPreload = preloadMethods.find((preload) => preload.rawChannel === handle.rawChannel);
     const relatedUiCall = uiCalls.find((uiCall) => matchingPreload && methodOf(uiCall) === matchingPreload.symbol);
-    if (relatedUiCall && matchingPreload?.symbol.startsWith('set') && !configWrites.some((candidate) => candidate.handleId === handle.id)) {
+    if (relatedUiCall && matchingPreload?.symbol.startsWith('set') && !hasDataFlowWrite(handle, builder, configWrites)) {
       add(finding(builder, 'missing-config-write', missingStatus(), 'genuine-bug', 'high',
         'The main handler does not persist the requested value.',
         recommendedTests['missing-config-write'] ?? 'Assert the persistence write.', ['ipc-channel', 'main-handler', 'config-write'], [handle]));
@@ -958,25 +1091,34 @@ export async function analyze(target: string, options: AnalyzeOptions = {}): Pro
   const program = createSemanticProgram(inventory, tsConfig);
   tsConfig.program = true;
   tsConfig.typeChecker = true;
-  const builder = new ExtractionBuilder(inventory.root, program.getTypeChecker());
+  const builder = new ExtractionBuilder(inventory.root, program.getTypeChecker(), config.maxSemanticReferences, config.maxFunctionSummaries);
   addSourceFileNodes(builder, inventory);
   const knownFiles = new Set(inventory.files);
+  const sourceFiles = new Map<string, ts.SourceFile>();
   for (const file of inventory.files) {
     const text = sources.get(file);
     if (text === undefined) continue;
     const absolute = path.join(inventory.root, file);
-    const sourceFile = program.getSourceFile(absolute) ?? ts.createSourceFile(
+    sourceFiles.set(file, program.getSourceFile(absolute) ?? ts.createSourceFile(
       file,
       text,
       ts.ScriptTarget.Latest,
       true,
       file.endsWith('.tsx') || file.endsWith('.jsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
-    );
+    ));
+  }
+  for (const [file, sourceFile] of sourceFiles) registerFunctionSummaries(builder, file, sourceFile);
+  for (const [file, sourceFile] of sourceFiles) {
     extractFile(builder, file, sourceFile, inventory.root, config, tsConfig, knownFiles);
+  }
+  if (builder.semanticCapReached || builder.functionCapReached) {
+    inventory.truncated = true;
+    inventory.issues.push({ kind: 'semantic-capped', path: inventory.root });
   }
   tsConfig.resolvedModules = builder.edges.filter((edge) => edge.kind === 'import' || edge.kind === 're-export').length;
   tsConfig.semanticReferences = builder.edges.filter((edge) => edge.kind === 'semantic-reference').length;
   finalizeReadRoles(builder);
+  addDataFlowEdges(builder);
   const findings = deriveFindings(builder, inventory, config);
   const publicNodes = builder.nodes.map(publicNode);
   const publicEdges = builder.edges.map((edge) => ({ ...edge }));

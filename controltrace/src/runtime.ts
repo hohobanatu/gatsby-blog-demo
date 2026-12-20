@@ -15,7 +15,8 @@ function parseEvent(line: string): RuntimeEvent | undefined {
       !('requested' in value) ||
       !('effective' in value) ||
       !['allow', 'deny', 'unknown'].includes(value.permissionDecision ?? '') ||
-      typeof value.effect !== 'string'
+      typeof value.effect !== 'string' ||
+      (value.evidenceEdgeId !== undefined && typeof value.evidenceEdgeId !== 'string')
     ) {
       return undefined;
     }
@@ -23,6 +24,23 @@ function parseEvent(line: string): RuntimeEvent | undefined {
   } catch {
     return undefined;
   }
+}
+
+function valuesEqual(left: unknown, right: unknown): boolean {
+  if (Object.is(left, right)) return true;
+  if (typeof left !== typeof right || left === null || right === null) return false;
+  if (Array.isArray(left) || Array.isArray(right)) {
+    if (!Array.isArray(left) || !Array.isArray(right) || left.length !== right.length) return false;
+    return left.every((value, index) => valuesEqual(value, right[index]));
+  }
+  if (typeof left === 'object' && typeof right === 'object') {
+    const leftRecord = left as Record<string, unknown>;
+    const rightRecord = right as Record<string, unknown>;
+    const leftKeys = Object.keys(leftRecord).sort();
+    const rightKeys = Object.keys(rightRecord).sort();
+    return valuesEqual(leftKeys, rightKeys) && leftKeys.every((key) => valuesEqual(leftRecord[key], rightRecord[key]));
+  }
+  return false;
 }
 
 export function correlateRuntime(text: string, report: AnalysisReport, now: Date): RuntimeCorrelation {
@@ -69,26 +87,38 @@ export function correlateRuntime(text: string, report: AnalysisReport, now: Date
     }
   }
 
-  const staticHashes = new Set([
-    ...report.nodes.filter((node) => node.role === 'config-write' || node.role === 'runtime-read' || node.role === 'effect').map((node) => node.literalHash),
-    ...report.edges.map((edge) => edge.id)
-  ].filter((hash): hash is string => typeof hash === 'string'));
+  const staticHashes = new Set(
+    report.nodes
+      .filter((node) => node.role === 'config-write' || node.role === 'runtime-read' || node.role === 'effect')
+      .map((node) => node.literalHash)
+      .filter((hash): hash is string => typeof hash === 'string')
+  );
+  const staticEdgeIds = new Set(report.edges.map((edge) => edge.id));
   const positiveWitnessIds: string[] = [];
   const negativeControlIds: string[] = [];
   let correlatedEventCount = 0;
+  let edgeCorrelationCount = 0;
+  let valueMismatchCount = 0;
+  let unknownEdgeCount = 0;
   for (const event of events) {
     const settingHash = literalHash(event.settingKey);
     const effectHash = literalHash(event.effect);
-    const correlated = (settingHash !== undefined && staticHashes.has(settingHash)) ||
+    const valuesMatch = valuesEqual(event.requested, event.effective);
+    if (!valuesMatch) valueMismatchCount += 1;
+    const edgeCorrelated = event.evidenceEdgeId !== undefined && staticEdgeIds.has(event.evidenceEdgeId);
+    if (event.evidenceEdgeId !== undefined && !edgeCorrelated) unknownEdgeCount += 1;
+    if (edgeCorrelated) edgeCorrelationCount += 1;
+    const staticallyCorrelated = (settingHash !== undefined && staticHashes.has(settingHash)) ||
       (effectHash !== undefined && staticHashes.has(effectHash)) ||
       report.nodes.some((node) => node.boundName === event.component);
+    const correlated = event.evidenceEdgeId === undefined ? staticallyCorrelated : edgeCorrelated;
     if (!correlated) continue;
     correlatedEventCount += 1;
     const eventId = `runtime-${shortHash(event.session)}-${event.sequence}`;
-    if (event.permissionDecision === 'allow' && !['saved', 'blocked', 'denied', 'no-effect'].includes(event.effect)) {
+    if (event.permissionDecision === 'allow' && valuesMatch && !['saved', 'blocked', 'denied', 'no-effect'].includes(event.effect)) {
       positiveWitnessIds.push(eventId);
     }
-    if (event.permissionDecision === 'deny' && !['saved', 'executed'].includes(event.effect)) {
+    if (event.permissionDecision === 'deny' && (!valuesMatch || !['saved', 'executed'].includes(event.effect))) {
       negativeControlIds.push(eventId);
     }
   }
@@ -99,11 +129,14 @@ export function correlateRuntime(text: string, report: AnalysisReport, now: Date
     positiveWitnessIds: [...new Set(positiveWitnessIds)],
     negativeControlIds: [...new Set(negativeControlIds)],
     correlatedEventCount,
+    edgeCorrelationCount,
+    valueMismatchCount,
+    unknownEdgeCount,
     lostEventCount: lostEventCount + invalidLines,
     outOfOrderCount,
     sessions: sessions.size,
     reason: verified
-      ? 'A positive effect witness and a negative permission control were correlated with static evidence.'
-      : 'Behavioral verification requires valid, non-duplicate positive and negative events correlated with static evidence; saved preferences alone are insufficient.'
+      ? 'A value-consistent positive effect witness and a negative permission control were correlated with static evidence or an explicit evidence edge.'
+      : 'Behavioral verification requires valid, non-duplicate, value-consistent positive and negative events correlated with static evidence; saved preferences alone are insufficient.'
   };
 }
