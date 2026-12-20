@@ -10,5 +10,6 @@ Schemas:
 - `schemas/runtime-event.schema.json`: one runtime event.
 - `schemas/runtime-jsonl.schema.json`: array form of runtime events for tooling that needs an array.
 - `schemas/patterns.schema.json`: declarative analyzer configuration.
+- `schemas/sarif.profile.schema.json`: minimal ControlTrace SARIF profile; generated SARIF references the official OASIS schema.
 
-The CLI does not require a schema validator at runtime. Consumers can validate saved reports and event streams with any JSON Schema 2020-12 validator.
+The CLI does not require a schema validator at runtime. Consumers can validate saved reports and event streams with any JSON Schema 2020-12 validator. Use `--format sarif` or `report.sarif` for standards-based code-scanning integrations.

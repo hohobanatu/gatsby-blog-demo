@@ -10,5 +10,8 @@ ControlTrace 1.0 is a correct narrow vertical slice, not a complete program-veri
 - Literal values are hashed in public evidence. Source snippets and arbitrary user data are not emitted.
 - The synthetic fixture and oracle measure this implementation on the included mutation suite. They are not a claim of precision or recall on arbitrary real applications.
 - The alternate detection path is an independent fixture implementation used to reduce overfitting; it is not a second production analyzer.
+- Semantic `Program`/`TypeChecker` edges improve declaration resolution but do not provide full interprocedural data-flow verification.
+- Electron security findings are static signals; sender validation and bridge exposure still require isolated runtime security tests.
+- F1 and discrimination metrics describe the synthetic oracle pairs, not an independent real-world benchmark.
 - No target application is executed, no npm scripts are run, and no network, Electron runtime, background service, or telemetry is used by the core.
 - HTML source links are relative and work when the report is kept with the analyzed workspace; the HTML remains portable as a self-contained report otherwise.

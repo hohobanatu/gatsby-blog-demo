@@ -9,17 +9,19 @@ import {
   analyze,
   diffSnapshots,
   reportToHtml,
-  reportToJsonl
+  reportToJsonl,
+  reportToSarif
 } from '../dist/index.js';
 import { fixtureRoot, runMutationSuite } from './suite.mjs';
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 
-test('independent oracle: correct controls, 36 mutations, and renamed controls', async () => {
+test('independent oracle: correct controls, labeled mutations, and renamed controls', async () => {
   const original = await runMutationSuite();
   const renamed = await runMutationSuite({ renamed: true });
-  assert.equal(original.mutations.length, 36);
-  assert.equal(renamed.mutations.length, 36);
+  const oracle = JSON.parse(await readFile(path.join(packageRoot, 'fixtures/oracle.json'), 'utf8'));
+  assert.equal(original.mutations.length, oracle.expectations.length);
+  assert.equal(renamed.mutations.length, original.mutations.length);
   assert.deepEqual(original.failures, []);
   assert.deepEqual(renamed.failures, []);
   assert.deepEqual(original.base.actionableCategories, []);
@@ -32,6 +34,10 @@ test('independent oracle: correct controls, 36 mutations, and renamed controls',
   assert.ok(renamed.metrics.recall >= 0.99);
   assert.ok(original.metrics.precision >= 0.99);
   assert.ok(renamed.metrics.precision >= 0.99);
+  assert.ok(original.metrics.f1 >= 0.99);
+  assert.ok(renamed.metrics.f1 >= 0.99);
+  assert.ok(original.metrics.discriminationRate >= 0.99);
+  assert.ok(renamed.metrics.discriminationRate >= 0.99);
   const results = {
     schemaVersion: 'controltrace-verification/1',
     generatedBy: 'node --test test/controltrace.test.mjs',
@@ -174,6 +180,20 @@ test('aliases, re-exports, optional chaining, partial updates, switches, and red
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test('SARIF output is standards-shaped and CLI-compatible', async () => {
+  const report = await analyze(fixtureRoot);
+  const sarif = reportToSarif(report);
+  assert.equal(sarif.version, '2.1.0');
+  assert.equal(sarif.runs.length, 1);
+  assert.equal(sarif.runs[0].tool.driver.name, 'ControlTrace');
+  assert.ok(Array.isArray(sarif.runs[0].results));
+  const cli = spawnSync(process.execPath, [path.join(packageRoot, 'dist/cli.js'), 'analyze', fixtureRoot, '--format', 'sarif', '--max-bytes', '1000000'], { encoding: 'utf8' });
+  assert.equal(cli.status, 0);
+  const parsed = JSON.parse(cli.stdout);
+  assert.equal(parsed.version, '2.1.0');
+  assert.equal(parsed.runs[0].tool.driver.version, '1.0.0');
 });
 
 test('large unrelated inventories remain partial and bounded', async () => {

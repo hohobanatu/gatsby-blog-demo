@@ -8,7 +8,7 @@ Run the CLI against a source snapshot, save the JSON report, and use the previou
 controltrace analyze . --output ./artifacts --baseline ./previous-report.json --suppressions ./suppressions.json --ci
 ```
 
-A suppression must include a stable finding ID, rationale, and future expiry. Expired suppressions are reported and do not hide findings. CI exit code `1` means actionable unsuppressed findings; `3` means the response budget was exceeded and the result must not be treated as a complete pass.
+A suppression must include a stable finding ID, rationale, and future expiry. Expired suppressions are reported and do not hide findings. CI exit code `1` means actionable unsuppressed findings; `3` means the response budget was exceeded and the result must not be treated as a complete pass. Use `--format sarif` for code-scanning systems that consume SARIF 2.1.0.
 
 ## Editor or agent
 

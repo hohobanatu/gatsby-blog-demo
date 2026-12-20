@@ -25,12 +25,15 @@
     },
     "tsConfig": {
       "type": "object",
-      "required": ["found", "paths", "resolvedModules"],
+      "required": ["found", "paths", "resolvedModules", "semanticReferences", "program", "typeChecker"],
       "properties": {
         "found": { "type": "boolean" },
         "baseUrl": { "type": "string" },
         "paths": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } },
-        "resolvedModules": { "type": "integer", "minimum": 0 }
+        "resolvedModules": { "type": "integer", "minimum": 0 },
+        "semanticReferences": { "type": "integer", "minimum": 0 },
+        "program": { "type": "boolean" },
+        "typeChecker": { "type": "boolean" }
       }
     },
     "nodes": {

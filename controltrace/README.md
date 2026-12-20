@@ -2,7 +2,7 @@
 
 ControlTrace is a read-only static analyzer for React/Electron TypeScript desktop applications. It builds an evidence graph from controlled UI input through event handlers, preload bridges, IPC channels, main handlers, persistence, runtime reads, execution branches, observable effects, and reverse UI readback. It reports broken or uncertain chains instead of treating similarly named variables as proof.
 
-The analyzer uses the TypeScript Compiler API. It never runs target npm scripts, executes target code, performs network requests during analysis, starts background services, collects telemetry, or requires Electron in the core.
+The analyzer uses a no-emit TypeScript `Program` and `TypeChecker` for semantic reference edges, plus structural rules for broken chains and Electron security. It never runs target npm scripts, executes target code, performs network requests during analysis, starts background services, collects telemetry, or requires Electron in the core.
 
 ## Quick start
 
@@ -14,7 +14,7 @@ npm run build
 node dist/cli.js analyze /path/to/desktop-app --output ./controltrace-report
 ```
 
-The output directory contains `report.html`, `report.json`, `report.md`, `agent-summary.md`, and `evidence.jsonl`. Stdout defaults to compact JSONL. Use `--format json`, `--format markdown`, `--format html`, or `--format summary` for other output.
+The output directory contains `report.html`, `report.json`, `report.md`, `report.sarif`, `agent-summary.md`, and `evidence.jsonl`. Stdout defaults to compact JSONL. Use `--format json`, `--format markdown`, `--format html`, `--format sarif`, or `--format summary` for other output.
 
 ```bash
 node dist/cli.js analyze /path/to/desktop-app --runtime ./synthetic-events.jsonl --ci
@@ -52,23 +52,27 @@ Behavioral verification requires both a positive effect witness and a negative p
 
 ## Declarative patterns
 
-`config/patterns.json` defines state hooks, call-expression patterns, ignored folders, superseded-control matching, traversal limits, truth-table bounds, and response limits. Patterns are data matched against TypeScript AST expression text; the analyzer does not evaluate target code or pattern code. Provide another file with `--config`.
+`config/patterns.json` defines state hooks, call-expression patterns, ignored folders, superseded-control matching, traversal limits, truth-table bounds, and response limits. Patterns are data matched against TypeScript AST expression text and semantic symbols; the analyzer does not evaluate target code or pattern code. Provide another file with `--config`.
 
 ## Verification and fixtures
 
-`fixtures/app` is an isolated synthetic React + preload + main application. It includes four planning controls, budget and reasoning controls, attachment/offline/local-host switches, plan-only and approval outcomes, an alternate detection path, and dynamic-channel unknowns. `fixtures/mutations.json` contains 36 labeled broken/control pairs. `fixtures/oracle.json` is the independent expected-output manifest.
+`fixtures/app` is an isolated synthetic React + preload + main application. It includes four planning controls, budget and reasoning controls, attachment/offline/local-host switches, plan-only and approval outcomes, an alternate detection path, secure IPC sender validation, and dynamic-channel unknowns. `fixtures/mutations.json` contains 39 labeled broken/control pairs, including Electron bridge and sender-validation cases. `fixtures/oracle.json` is the independent expected-output manifest.
 
 ```bash
 npm test
 ```
 
-Tests cover original and fully renamed controls, precision/recall/unknown rate per category, cold/warm timings, memory, node/edge counts, runtime witnesses, negative controls, symlink escapes, cancellation, traversal caps, HTML escaping, suppressions, compact responses, and large unrelated inventories. See `docs/LIMITATIONS.md` for the boundaries of this vertical slice.
+Tests cover original and fully renamed controls, precision/recall/F1/discrimination/unknown rate per category, cold/warm timings, memory, node/edge counts, runtime witnesses, negative controls, Electron security cases, SARIF output, symlink escapes, cancellation, traversal caps, HTML escaping, suppressions, compact responses, and large unrelated inventories. See `docs/LIMITATIONS.md` for the boundaries of this vertical slice.
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Integration guide](docs/INTEGRATION.md)
 - [JSONL and schemas](docs/JSONL.md)
+- [Research and design rationale](docs/RESEARCH.md)
 - [Limitations](docs/LIMITATIONS.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md)
 
 MIT licensed. See `LICENSE`.

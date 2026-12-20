@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { EvidenceStatus, Finding, SourceRef, SuppressionFile } from './types.js';
+import type { Finding, SourceRef, SuppressionFile } from './types.js';
 
 export function sha256(value: string): string {
   return createHash('sha256').update(value, 'utf8').digest('hex');
@@ -39,22 +39,6 @@ export function escapeHtml(value: unknown): string {
 
 export function escapeMarkdown(value: unknown): string {
   return String(value).replaceAll('\\', '\\\\').replaceAll('|', '\\|').replaceAll('\n', ' ');
-}
-
-export function statusRank(status: EvidenceStatus): number {
-  switch (status) {
-    case 'contradicted':
-    case 'proven':
-    case 'unreachable':
-      return 4;
-    case 'inferred':
-      return 3;
-    case 'conditional':
-      return 2;
-    case 'dynamic':
-    case 'unknown':
-      return 1;
-  }
 }
 
 export function isActionable(finding: Finding): boolean {

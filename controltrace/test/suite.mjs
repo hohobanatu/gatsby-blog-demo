@@ -172,27 +172,45 @@ export async function runMutationSuite({ renamed = false } = {}) {
     const truePositives = selected.filter((result) => result.detected).length;
     const falseNegatives = selected.length - truePositives;
     const falsePositives = selected.reduce((sum, result) => sum + result.falsePositives.length + (result.controlPassed ? 0 : 1), 0);
+    const trueNegatives = selected.filter((result) => result.controlPassed).length;
+    const precision = truePositives + falsePositives === 0 ? 0 : truePositives / (truePositives + falsePositives);
+    const recall = selected.length === 0 ? 0 : truePositives / selected.length;
     const unknownFindings = selected.reduce((sum, result) => sum + result.unknownCategories.filter((item) => item === category).length, 0);
     const totalFindings = selected.reduce((sum, result) => sum + result.actualCategories.length + result.unknownCategories.length, 0);
+    const discriminationDenominator = truePositives + trueNegatives + falsePositives + (selected.length - truePositives);
     perCategory[category] = {
       mutations: selected.length,
       truePositives,
-      falseNegatives,
+      trueNegatives,
+      falseNegatives: selected.length - truePositives,
       falsePositives,
-      precision: truePositives + falsePositives === 0 ? 0 : truePositives / (truePositives + falsePositives),
-      recall: selected.length === 0 ? 0 : truePositives / selected.length,
+      precision,
+      recall,
+      f1: precision + recall === 0 ? 0 : 2 * precision * recall / (precision + recall),
+      discriminationRate: discriminationDenominator === 0 ? 0 : (truePositives + trueNegatives) / discriminationDenominator,
       unknownRate: totalFindings === 0 ? 0 : unknownFindings / totalFindings
     };
   }
   const truePositives = results.filter((result) => result.detected).length;
+  const falseNegatives = results.length - truePositives;
+  const trueNegatives = results.filter((result) => result.controlPassed).length;
   const falsePositives = results.reduce((sum, result) => sum + result.falsePositives.length + (result.controlPassed ? 0 : 1), 0);
+  const precision = truePositives + falsePositives === 0 ? 0 : truePositives / (truePositives + falsePositives);
+  const recall = results.length === 0 ? 0 : truePositives / results.length;
+  const discriminationDenominator = truePositives + trueNegatives + falsePositives + falseNegatives;
   return {
     renamed,
     mutations: results,
     failures,
     metrics: {
-      precision: truePositives + falsePositives === 0 ? 0 : truePositives / (truePositives + falsePositives),
-      recall: results.length === 0 ? 0 : truePositives / results.length,
+      precision,
+      recall,
+      f1: precision + recall === 0 ? 0 : 2 * precision * recall / (precision + recall),
+      discriminationRate: discriminationDenominator === 0 ? 0 : (truePositives + trueNegatives) / discriminationDenominator,
+      truePositives,
+      trueNegatives,
+      falsePositives,
+      falseNegatives,
       perCategory
     },
     timings: { coldMs: coldDuration, warmMs: warmDuration },

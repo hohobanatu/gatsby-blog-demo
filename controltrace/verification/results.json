@@ -18,8 +18,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 180,
-        "brokenEdges": 354
+        "brokenNodes": 216,
+        "brokenEdges": 426
       },
       {
         "id": "M02",
@@ -35,8 +35,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 180,
-        "brokenEdges": 354
+        "brokenNodes": 216,
+        "brokenEdges": 426
       },
       {
         "id": "M03",
@@ -52,8 +52,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M04",
@@ -69,8 +69,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M05",
@@ -86,8 +86,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M06",
@@ -103,8 +103,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M07",
@@ -120,8 +120,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M08",
@@ -137,8 +137,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M09",
@@ -154,8 +154,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M10",
@@ -171,8 +171,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M11",
@@ -188,8 +188,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 360
+        "brokenNodes": 221,
+        "brokenEdges": 434
       },
       {
         "id": "M12",
@@ -205,8 +205,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 360
+        "brokenNodes": 221,
+        "brokenEdges": 434
       },
       {
         "id": "M13",
@@ -222,8 +222,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M14",
@@ -239,8 +239,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M15",
@@ -256,8 +256,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M16",
@@ -273,8 +273,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M17",
@@ -290,8 +290,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M18",
@@ -307,8 +307,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M19",
@@ -324,8 +324,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M20",
@@ -341,8 +341,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M21",
@@ -358,8 +358,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 357
+        "brokenNodes": 218,
+        "brokenEdges": 429
       },
       {
         "id": "M22",
@@ -375,8 +375,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 357
+        "brokenNodes": 218,
+        "brokenEdges": 429
       },
       {
         "id": "M23",
@@ -392,8 +392,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 361
+        "brokenNodes": 220,
+        "brokenEdges": 433
       },
       {
         "id": "M24",
@@ -409,8 +409,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 361
+        "brokenNodes": 220,
+        "brokenEdges": 433
       },
       {
         "id": "M25",
@@ -426,8 +426,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 355
+        "brokenNodes": 218,
+        "brokenEdges": 427
       },
       {
         "id": "M26",
@@ -443,8 +443,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 355
+        "brokenNodes": 218,
+        "brokenEdges": 427
       },
       {
         "id": "M27",
@@ -459,8 +459,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M28",
@@ -475,8 +475,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M29",
@@ -492,8 +492,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 180,
-        "brokenEdges": 354
+        "brokenNodes": 216,
+        "brokenEdges": 426
       },
       {
         "id": "M30",
@@ -509,8 +509,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M31",
@@ -526,8 +526,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M32",
@@ -543,8 +543,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M33",
@@ -560,8 +560,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 358
+        "brokenNodes": 219,
+        "brokenEdges": 430
       },
       {
         "id": "M34",
@@ -577,8 +577,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 357
+        "brokenNodes": 218,
+        "brokenEdges": 429
       },
       {
         "id": "M35",
@@ -594,8 +594,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 361
+        "brokenNodes": 220,
+        "brokenEdges": 433
       },
       {
         "id": "M36",
@@ -611,158 +611,281 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 355
+        "brokenNodes": 218,
+        "brokenEdges": 427
+      },
+      {
+        "id": "M37",
+        "category": "missing-sender-validation",
+        "detected": true,
+        "actualCategories": [
+          "missing-sender-validation"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 218,
+        "brokenEdges": 429
+      },
+      {
+        "id": "M38",
+        "category": "unsafe-context-bridge",
+        "detected": true,
+        "actualCategories": [
+          "unsafe-context-bridge"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 220,
+        "brokenEdges": 431
+      },
+      {
+        "id": "M39",
+        "category": "missing-sender-validation",
+        "detected": true,
+        "actualCategories": [
+          "missing-sender-validation"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 218,
+        "brokenEdges": 429
       }
     ],
     "failures": [],
     "metrics": {
       "precision": 1,
       "recall": 1,
+      "f1": 1,
+      "discriminationRate": 1,
+      "truePositives": 39,
+      "trueNegatives": 39,
+      "falsePositives": 0,
+      "falseNegatives": 0,
       "perCategory": {
         "changed-default": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "environment-override": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "hidden-gate": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "ignored-runtime-read": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "inverted-value": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "lost-false": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "mismatched-key": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "missing-config-write": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "missing-ipc-binding": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
+          "unknownRate": 0
+        },
+        "missing-sender-validation": {
+          "mutations": 2,
+          "truePositives": 2,
+          "trueNegatives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "no-op-handler": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "orphaned-duplicate-setting": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "stale-load-overrides-recent-save": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "stale-ui-after-failed-save": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "unknown-dynamic": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 1
+        },
+        "unsafe-context-bridge": {
+          "mutations": 1,
+          "truePositives": 1,
+          "trueNegatives": 1,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
+          "unknownRate": 0
         }
       }
     },
     "timings": {
-      "coldMs": 55.290007,
-      "warmMs": 28.686585999999977
+      "coldMs": 458.82416699999993,
+      "warmMs": 199.71625700000004
     },
     "memory": {
-      "rss": 177143808,
-      "heapTotal": 82391040,
-      "heapUsed": 54052456,
-      "external": 2681423,
-      "arrayBuffers": 171682
+      "rss": 500514816,
+      "heapTotal": 350396416,
+      "heapUsed": 319182240,
+      "external": 2638624,
+      "arrayBuffers": 132396
     },
     "base": {
       "stats": {
-        "nodeCount": 183,
-        "edgeCount": 358,
+        "nodeCount": 219,
+        "edgeCount": 430,
         "findingCount": 12,
         "provenCount": 0,
         "inferredCount": 0,
@@ -833,8 +956,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 180,
-        "brokenEdges": 353
+        "brokenNodes": 216,
+        "brokenEdges": 425
       },
       {
         "id": "M02",
@@ -850,8 +973,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 180,
-        "brokenEdges": 353
+        "brokenNodes": 216,
+        "brokenEdges": 425
       },
       {
         "id": "M03",
@@ -867,8 +990,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M04",
@@ -884,8 +1007,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M05",
@@ -901,8 +1024,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M06",
@@ -918,8 +1041,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M07",
@@ -935,8 +1058,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M08",
@@ -952,8 +1075,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M09",
@@ -969,8 +1092,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M10",
@@ -986,8 +1109,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M11",
@@ -1003,8 +1126,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 359
+        "brokenNodes": 221,
+        "brokenEdges": 433
       },
       {
         "id": "M12",
@@ -1020,8 +1143,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 359
+        "brokenNodes": 221,
+        "brokenEdges": 433
       },
       {
         "id": "M13",
@@ -1037,8 +1160,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M14",
@@ -1054,8 +1177,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M15",
@@ -1071,8 +1194,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 355
+        "brokenNodes": 219,
+        "brokenEdges": 427
       },
       {
         "id": "M16",
@@ -1088,8 +1211,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 355
+        "brokenNodes": 219,
+        "brokenEdges": 427
       },
       {
         "id": "M17",
@@ -1105,8 +1228,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M18",
@@ -1122,8 +1245,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M19",
@@ -1139,8 +1262,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M20",
@@ -1156,8 +1279,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M21",
@@ -1173,8 +1296,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 356
+        "brokenNodes": 218,
+        "brokenEdges": 428
       },
       {
         "id": "M22",
@@ -1190,8 +1313,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 356
+        "brokenNodes": 218,
+        "brokenEdges": 428
       },
       {
         "id": "M23",
@@ -1207,8 +1330,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 360
+        "brokenNodes": 220,
+        "brokenEdges": 432
       },
       {
         "id": "M24",
@@ -1224,8 +1347,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 360
+        "brokenNodes": 220,
+        "brokenEdges": 432
       },
       {
         "id": "M25",
@@ -1241,8 +1364,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 354
+        "brokenNodes": 218,
+        "brokenEdges": 426
       },
       {
         "id": "M26",
@@ -1258,8 +1381,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 354
+        "brokenNodes": 218,
+        "brokenEdges": 426
       },
       {
         "id": "M27",
@@ -1274,8 +1397,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 355
+        "brokenNodes": 219,
+        "brokenEdges": 427
       },
       {
         "id": "M28",
@@ -1290,8 +1413,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 355
+        "brokenNodes": 219,
+        "brokenEdges": 427
       },
       {
         "id": "M29",
@@ -1307,8 +1430,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 180,
-        "brokenEdges": 353
+        "brokenNodes": 216,
+        "brokenEdges": 425
       },
       {
         "id": "M30",
@@ -1324,8 +1447,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 356
+        "brokenNodes": 219,
+        "brokenEdges": 428
       },
       {
         "id": "M31",
@@ -1341,8 +1464,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M32",
@@ -1358,8 +1481,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M33",
@@ -1375,8 +1498,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 183,
-        "brokenEdges": 357
+        "brokenNodes": 219,
+        "brokenEdges": 429
       },
       {
         "id": "M34",
@@ -1392,8 +1515,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 356
+        "brokenNodes": 218,
+        "brokenEdges": 428
       },
       {
         "id": "M35",
@@ -1409,8 +1532,8 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 184,
-        "brokenEdges": 360
+        "brokenNodes": 220,
+        "brokenEdges": 432
       },
       {
         "id": "M36",
@@ -1426,158 +1549,281 @@
         "falsePositives": [],
         "controlPassed": true,
         "controlCategories": [],
-        "brokenNodes": 182,
-        "brokenEdges": 354
+        "brokenNodes": 218,
+        "brokenEdges": 426
+      },
+      {
+        "id": "M37",
+        "category": "missing-sender-validation",
+        "detected": true,
+        "actualCategories": [
+          "missing-sender-validation"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 218,
+        "brokenEdges": 428
+      },
+      {
+        "id": "M38",
+        "category": "unsafe-context-bridge",
+        "detected": true,
+        "actualCategories": [
+          "unsafe-context-bridge"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 220,
+        "brokenEdges": 430
+      },
+      {
+        "id": "M39",
+        "category": "missing-sender-validation",
+        "detected": true,
+        "actualCategories": [
+          "missing-sender-validation"
+        ],
+        "unknownCategories": [
+          "unknown-dynamic",
+          "unknown-dynamic"
+        ],
+        "falsePositives": [],
+        "controlPassed": true,
+        "controlCategories": [],
+        "brokenNodes": 218,
+        "brokenEdges": 428
       }
     ],
     "failures": [],
     "metrics": {
       "precision": 1,
       "recall": 1,
+      "f1": 1,
+      "discriminationRate": 1,
+      "truePositives": 39,
+      "trueNegatives": 39,
+      "falsePositives": 0,
+      "falseNegatives": 0,
       "perCategory": {
         "changed-default": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "environment-override": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "hidden-gate": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "ignored-runtime-read": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "inverted-value": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "lost-false": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "mismatched-key": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "missing-config-write": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "missing-ipc-binding": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
+          "unknownRate": 0
+        },
+        "missing-sender-validation": {
+          "mutations": 2,
+          "truePositives": 2,
+          "trueNegatives": 2,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "no-op-handler": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "orphaned-duplicate-setting": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "stale-load-overrides-recent-save": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "stale-ui-after-failed-save": {
           "mutations": 3,
           "truePositives": 3,
+          "trueNegatives": 3,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 0
         },
         "unknown-dynamic": {
           "mutations": 2,
           "truePositives": 2,
+          "trueNegatives": 2,
           "falseNegatives": 0,
           "falsePositives": 0,
           "precision": 1,
           "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
           "unknownRate": 1
+        },
+        "unsafe-context-bridge": {
+          "mutations": 1,
+          "truePositives": 1,
+          "trueNegatives": 1,
+          "falseNegatives": 0,
+          "falsePositives": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1,
+          "discriminationRate": 1,
+          "unknownRate": 0
         }
       }
     },
     "timings": {
-      "coldMs": 13.899329999999736,
-      "warmMs": 13.984652000000096
+      "coldMs": 161.71190000000024,
+      "warmMs": 193.3835510000008
     },
     "memory": {
-      "rss": 197459968,
-      "heapTotal": 93745152,
-      "heapUsed": 64919072,
-      "external": 2677239,
-      "arrayBuffers": 167458
+      "rss": 498049024,
+      "heapTotal": 309215232,
+      "heapUsed": 271219136,
+      "external": 2605862,
+      "arrayBuffers": 99594
     },
     "base": {
       "stats": {
-        "nodeCount": 183,
-        "edgeCount": 357,
+        "nodeCount": 219,
+        "edgeCount": 429,
         "findingCount": 12,
         "provenCount": 0,
         "inferredCount": 0,

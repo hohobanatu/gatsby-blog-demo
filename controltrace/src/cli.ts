@@ -3,14 +3,14 @@ import { readFile } from 'node:fs/promises';
 import { analyze } from './analyzer.js';
 import { diffSnapshots } from './diff.js';
 import { loadPatterns } from './patterns.js';
-import { agentSummary, reportToHtml, reportToJsonl, reportToMarkdown, writeReports } from './report.js';
+import { agentSummary, reportToHtml, reportToJsonl, reportToMarkdown, reportToSarif, writeReports } from './report.js';
 import type { AnalysisReport, SnapshotDiff } from './types.js';
 import { compareJsonlSize, isActionable } from './util.js';
 
 interface CliOptions {
   target?: string;
   output?: string;
-  format: 'jsonl' | 'json' | 'markdown' | 'html' | 'summary';
+  format: 'jsonl' | 'json' | 'markdown' | 'html' | 'sarif' | 'summary';
   runtime?: string;
   config?: string;
   baseline?: string;
@@ -30,7 +30,7 @@ function usage(): string {
     '',
     'Options:',
     '  --output <dir>       Write HTML, JSON, Markdown, agent summary, and JSONL reports',
-    '  --format <format>    jsonl (default), json, markdown, html, summary',
+    '  --format <format>    jsonl (default), json, markdown, html, sarif, summary',
     '  --runtime <file>     Optional synthetic runtime JSONL',
     '  --config <file>      Declarative patterns JSON',
     '  --baseline <file>    Previous report JSON for snapshot diff',
@@ -66,7 +66,7 @@ function parseOptions(args: string[]): CliOptions {
     switch (argument) {
       case '--output': options.output = value; break;
       case '--format':
-        if (!['jsonl', 'json', 'markdown', 'html', 'summary'].includes(value)) throw new Error('Invalid format.');
+        if (!['jsonl', 'json', 'markdown', 'html', 'sarif', 'summary'].includes(value)) throw new Error('Invalid format.');
         options.format = value as CliOptions['format'];
         break;
       case '--runtime': options.runtime = value; break;
@@ -154,6 +154,7 @@ async function main(): Promise<void> {
       else if (options.format === 'json') output = JSON.stringify(report, null, 2) + '\n';
       else if (options.format === 'markdown') output = reportToMarkdown(report);
       else if (options.format === 'html') output = reportToHtml(report);
+      else if (options.format === 'sarif') output = JSON.stringify(reportToSarif(report), null, 2) + '\n';
       else output = agentSummary(report) + '\n';
     }
     if (lines) {

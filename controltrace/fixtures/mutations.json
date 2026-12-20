@@ -31,78 +31,144 @@
       "id": "M03",
       "category": "missing-ipc-binding",
       "file": "src/renderer/App.tsx",
-      "broken": { "search": "      await window.planning.setDetection(value);", "replace": "      await window.planning.missingDetection(value);" },
-      "control": { "search": "      await window.planning.missingDetection(value);", "replace": "      await window.planning.setDetection(value);" }
+      "broken": {
+        "search": "      await window.planning.setDetection(value);",
+        "replace": "      await window.planning.missingDetection(value);"
+      },
+      "control": {
+        "search": "      await window.planning.missingDetection(value);",
+        "replace": "      await window.planning.setDetection(value);"
+      }
     },
     {
       "id": "M04",
       "category": "missing-ipc-binding",
       "file": "src/preload/index.ts",
-      "broken": { "search": "  setLiveExecution: (value: boolean) => ipcRenderer.invoke('planning:set-live-execution', value),", "replace": "  renamedLiveExecution: (value: boolean) => ipcRenderer.invoke('planning:set-live-execution', value)," },
-      "control": { "search": "  renamedLiveExecution: (value: boolean) => ipcRenderer.invoke('planning:set-live-execution', value),", "replace": "  setLiveExecution: (value: boolean) => ipcRenderer.invoke('planning:set-live-execution', value)," }
+      "broken": {
+        "search": "  setLiveExecution: (value: boolean) => ipcRenderer.invoke('planning:set-live-execution', value),",
+        "replace": "  renamedLiveExecution: (value: boolean) => ipcRenderer.invoke('planning:set-live-execution', value),"
+      },
+      "control": {
+        "search": "  renamedLiveExecution: (value: boolean) => ipcRenderer.invoke('planning:set-live-execution', value),",
+        "replace": "  setLiveExecution: (value: boolean) => ipcRenderer.invoke('planning:set-live-execution', value),"
+      }
     },
     {
       "id": "M05",
       "category": "mismatched-key",
       "file": "src/main/index.ts",
-      "broken": { "search": "ipcMain.handle('planning:set-approval-required',", "replace": "ipcMain.handle('planning:set-approval'," },
-      "control": { "search": "ipcMain.handle('planning:set-approval',", "replace": "ipcMain.handle('planning:set-approval-required'," }
+      "broken": {
+        "search": "ipcMain.handle('planning:set-approval-required',",
+        "replace": "ipcMain.handle('planning:set-approval',"
+      },
+      "control": {
+        "search": "ipcMain.handle('planning:set-approval',",
+        "replace": "ipcMain.handle('planning:set-approval-required',"
+      }
     },
     {
       "id": "M06",
       "category": "mismatched-key",
       "file": "src/main/alternate.ts",
-      "broken": { "search": "ipcMain.handle('planning:set-alternate-detection',", "replace": "ipcMain.handle('planning:set-alternate'," },
-      "control": { "search": "ipcMain.handle('planning:set-alternate',", "replace": "ipcMain.handle('planning:set-alternate-detection'," }
+      "broken": {
+        "search": "ipcMain.handle('planning:set-alternate-detection',",
+        "replace": "ipcMain.handle('planning:set-alternate',"
+      },
+      "control": {
+        "search": "ipcMain.handle('planning:set-alternate',",
+        "replace": "ipcMain.handle('planning:set-alternate-detection',"
+      }
     },
     {
       "id": "M07",
       "category": "inverted-value",
       "file": "src/main/index.ts",
-      "broken": { "search": "  await config.set('planning.detection', value);", "replace": "  await config.set('planning.detection', !value);" },
-      "control": { "search": "  await config.set('planning.detection', !value);", "replace": "  await config.set('planning.detection', value);" }
+      "broken": {
+        "search": "  await config.set('planning.detection', value);",
+        "replace": "  await config.set('planning.detection', !value);"
+      },
+      "control": {
+        "search": "  await config.set('planning.detection', !value);",
+        "replace": "  await config.set('planning.detection', value);"
+      }
     },
     {
       "id": "M08",
       "category": "inverted-value",
       "file": "src/main/alternate.ts",
-      "broken": { "search": "  await config.set('planning.alternateDetection', value);", "replace": "  await config.set('planning.alternateDetection', !value);" },
-      "control": { "search": "  await config.set('planning.alternateDetection', !value);", "replace": "  await config.set('planning.alternateDetection', value);" }
+      "broken": {
+        "search": "  await config.set('planning.alternateDetection', value);",
+        "replace": "  await config.set('planning.alternateDetection', !value);"
+      },
+      "control": {
+        "search": "  await config.set('planning.alternateDetection', !value);",
+        "replace": "  await config.set('planning.alternateDetection', value);"
+      }
     },
     {
       "id": "M09",
       "category": "lost-false",
       "file": "src/main/index.ts",
-      "broken": { "search": "  await config.set('planning.liveExecution', value);", "replace": "  await config.set('planning.liveExecution', false);" },
-      "control": { "search": "  await config.set('planning.liveExecution', false);", "replace": "  await config.set('planning.liveExecution', value);" }
+      "broken": {
+        "search": "  await config.set('planning.liveExecution', value);",
+        "replace": "  await config.set('planning.liveExecution', false);"
+      },
+      "control": {
+        "search": "  await config.set('planning.liveExecution', false);",
+        "replace": "  await config.set('planning.liveExecution', value);"
+      }
     },
     {
       "id": "M10",
       "category": "lost-false",
       "file": "src/main/index.ts",
-      "broken": { "search": "  await config.set('planning.singleTurn', value);", "replace": "  await config.set('planning.singleTurn', false);" },
-      "control": { "search": "  await config.set('planning.singleTurn', false);", "replace": "  await config.set('planning.singleTurn', value);" }
+      "broken": {
+        "search": "  await config.set('planning.singleTurn', value);",
+        "replace": "  await config.set('planning.singleTurn', false);"
+      },
+      "control": {
+        "search": "  await config.set('planning.singleTurn', false);",
+        "replace": "  await config.set('planning.singleTurn', value);"
+      }
     },
     {
       "id": "M11",
       "category": "stale-load-overrides-recent-save",
       "file": "src/main/index.ts",
-      "broken": { "search": "  await config.set('planning.detection', value);", "replace": "  await config.set('planning.detection', value);\n  await config.load();" },
-      "control": { "search": "  await config.set('planning.detection', value);\n  await config.load();", "replace": "  await config.set('planning.detection', value);" }
+      "broken": {
+        "search": "  await config.set('planning.detection', value);",
+        "replace": "  await config.set('planning.detection', value);\n  await config.load();"
+      },
+      "control": {
+        "search": "  await config.set('planning.detection', value);\n  await config.load();",
+        "replace": "  await config.set('planning.detection', value);"
+      }
     },
     {
       "id": "M12",
       "category": "stale-load-overrides-recent-save",
       "file": "src/main/index.ts",
-      "broken": { "search": "  await config.set('planning.liveExecution', value);", "replace": "  await config.set('planning.liveExecution', value);\n  await config.load();" },
-      "control": { "search": "  await config.set('planning.liveExecution', value);\n  await config.load();", "replace": "  await config.set('planning.liveExecution', value);" }
+      "broken": {
+        "search": "  await config.set('planning.liveExecution', value);",
+        "replace": "  await config.set('planning.liveExecution', value);\n  await config.load();"
+      },
+      "control": {
+        "search": "  await config.set('planning.liveExecution', value);\n  await config.load();",
+        "replace": "  await config.set('planning.liveExecution', value);"
+      }
     },
     {
       "id": "M13",
       "category": "changed-default",
       "file": "src/renderer/App.tsx",
-      "broken": { "search": "  const [detection, setDetection] = useState(true);", "replace": "  const [detection, setDetection] = useState(false);" },
-      "control": { "search": "  const [detection, setDetection] = useState(false);", "replace": "  const [detection, setDetection] = useState(true);" }
+      "broken": {
+        "search": "  const [detection, setDetection] = useState(true);",
+        "replace": "  const [detection, setDetection] = useState(false);"
+      },
+      "control": {
+        "search": "  const [detection, setDetection] = useState(false);",
+        "replace": "  const [detection, setDetection] = useState(true);"
+      }
     },
     {
       "id": "M14",
@@ -121,83 +187,143 @@
       "id": "M15",
       "category": "environment-override",
       "file": "src/main/runtime.ts",
-      "broken": { "search": "  const detection = config.get('planning.detection', true);", "replace": "  const detection = process.env.PLANNING_DETECTION === 'true';" },
-      "control": { "search": "  const detection = process.env.PLANNING_DETECTION === 'true';", "replace": "  const detection = config.get('planning.detection', true);" }
+      "broken": {
+        "search": "  const detection = config.get('planning.detection', true);",
+        "replace": "  const detection = process.env.PLANNING_DETECTION === 'true';"
+      },
+      "control": {
+        "search": "  const detection = process.env.PLANNING_DETECTION === 'true';",
+        "replace": "  const detection = config.get('planning.detection', true);"
+      }
     },
     {
       "id": "M16",
       "category": "environment-override",
       "file": "src/main/runtime.ts",
-      "broken": { "search": "  const live = config.get('planning.liveExecution', false);", "replace": "  const live = process.env.PLANNING_LIVE === 'true';" },
-      "control": { "search": "  const live = process.env.PLANNING_LIVE === 'true';", "replace": "  const live = config.get('planning.liveExecution', false);" }
+      "broken": {
+        "search": "  const live = config.get('planning.liveExecution', false);",
+        "replace": "  const live = process.env.PLANNING_LIVE === 'true';"
+      },
+      "control": {
+        "search": "  const live = process.env.PLANNING_LIVE === 'true';",
+        "replace": "  const live = config.get('planning.liveExecution', false);"
+      }
     },
     {
       "id": "M17",
       "category": "hidden-gate",
       "file": "src/main/runtime.ts",
-      "broken": { "search": "  if (!detection) {", "replace": "  if (false && !detection) {" },
-      "control": { "search": "  if (false && !detection) {", "replace": "  if (!detection) {" }
+      "broken": {
+        "search": "  if (!detection) {",
+        "replace": "  if (false && !detection) {"
+      },
+      "control": {
+        "search": "  if (false && !detection) {",
+        "replace": "  if (!detection) {"
+      }
     },
     {
       "id": "M18",
       "category": "hidden-gate",
       "file": "src/main/advancedRuntime.ts",
-      "broken": { "search": "  if (localHost) {", "replace": "  if (false && localHost) {" },
-      "control": { "search": "  if (false && localHost) {", "replace": "  if (localHost) {" }
+      "broken": {
+        "search": "  if (localHost) {",
+        "replace": "  if (false && localHost) {"
+      },
+      "control": {
+        "search": "  if (false && localHost) {",
+        "replace": "  if (localHost) {"
+      }
     },
     {
       "id": "M19",
       "category": "ignored-runtime-read",
       "file": "src/main/runtime.ts",
-      "broken": { "search": "  const live = config.get('planning.liveExecution', false);", "replace": "  const live = config.get('planning.unrelatedLive', false);" },
-      "control": { "search": "  const live = config.get('planning.unrelatedLive', false);", "replace": "  const live = config.get('planning.liveExecution', false);" }
+      "broken": {
+        "search": "  const live = config.get('planning.liveExecution', false);",
+        "replace": "  const live = config.get('planning.unrelatedLive', false);"
+      },
+      "control": {
+        "search": "  const live = config.get('planning.unrelatedLive', false);",
+        "replace": "  const live = config.get('planning.liveExecution', false);"
+      }
     },
     {
       "id": "M20",
       "category": "ignored-runtime-read",
       "file": "src/main/advancedRuntime.ts",
-      "broken": { "search": "  const offline = config.get('planning.offlineContainer', true);", "replace": "  const offline = config.get('planning.unrelatedOffline', true);" },
-      "control": { "search": "  const offline = config.get('planning.unrelatedOffline', true);", "replace": "  const offline = config.get('planning.offlineContainer', true);" }
+      "broken": {
+        "search": "  const offline = config.get('planning.offlineContainer', true);",
+        "replace": "  const offline = config.get('planning.unrelatedOffline', true);"
+      },
+      "control": {
+        "search": "  const offline = config.get('planning.unrelatedOffline', true);",
+        "replace": "  const offline = config.get('planning.offlineContainer', true);"
+      }
     },
     {
       "id": "M21",
       "category": "stale-ui-after-failed-save",
       "file": "src/renderer/App.tsx",
-      "broken": { "search": "    } catch {\n      setDetection(await window.planning.getDetection());\n    }", "replace": "    } catch {\n      setDetection(value);\n    }" },
-      "control": { "search": "    } catch {\n      setDetection(value);\n    }", "replace": "    } catch {\n      setDetection(await window.planning.getDetection());\n    }" }
+      "broken": {
+        "search": "    } catch {\n      setDetection(await window.planning.getDetection());\n    }",
+        "replace": "    } catch {\n      setDetection(value);\n    }"
+      },
+      "control": {
+        "search": "    } catch {\n      setDetection(value);\n    }",
+        "replace": "    } catch {\n      setDetection(await window.planning.getDetection());\n    }"
+      }
     },
     {
       "id": "M22",
       "category": "stale-ui-after-failed-save",
       "file": "src/renderer/App.tsx",
-      "broken": { "search": "    } catch {\n      setLiveExecution(await window.planning.getLiveExecution());\n    }", "replace": "    } catch {\n      setLiveExecution(value);\n    }" },
-      "control": { "search": "    } catch {\n      setLiveExecution(value);\n    }", "replace": "    } catch {\n      setLiveExecution(await window.planning.getLiveExecution());\n    }" }
+      "broken": {
+        "search": "    } catch {\n      setLiveExecution(await window.planning.getLiveExecution());\n    }",
+        "replace": "    } catch {\n      setLiveExecution(value);\n    }"
+      },
+      "control": {
+        "search": "    } catch {\n      setLiveExecution(value);\n    }",
+        "replace": "    } catch {\n      setLiveExecution(await window.planning.getLiveExecution());\n    }"
+      }
     },
     {
       "id": "M23",
       "category": "orphaned-duplicate-setting",
       "file": "src/main/index.ts",
-      "broken": { "search": "  await config.set('planning.detection', value);", "replace": "  await config.set('planning.detection', value);\n  await config.set('planning.detection', value);" },
-      "control": { "search": "  await config.set('planning.detection', value);\n  await config.set('planning.detection', value);", "replace": "  await config.set('planning.detection', value);" }
+      "broken": {
+        "search": "  await config.set('planning.detection', value);",
+        "replace": "  await config.set('planning.detection', value);\n  await config.set('planning.detection', value);"
+      },
+      "control": {
+        "search": "  await config.set('planning.detection', value);\n  await config.set('planning.detection', value);",
+        "replace": "  await config.set('planning.detection', value);"
+      }
     },
     {
       "id": "M24",
       "category": "orphaned-duplicate-setting",
       "file": "src/main/alternate.ts",
-      "broken": { "search": "  await config.set('planning.alternateDetection', value);", "replace": "  await config.set('planning.alternateDetection', value);\n  await config.set('planning.alternateDetection', value);" },
-      "control": { "search": "  await config.set('planning.alternateDetection', value);\n  await config.set('planning.alternateDetection', value);", "replace": "  await config.set('planning.alternateDetection', value);" }
+      "broken": {
+        "search": "  await config.set('planning.alternateDetection', value);",
+        "replace": "  await config.set('planning.alternateDetection', value);\n  await config.set('planning.alternateDetection', value);"
+      },
+      "control": {
+        "search": "  await config.set('planning.alternateDetection', value);\n  await config.set('planning.alternateDetection', value);",
+        "replace": "  await config.set('planning.alternateDetection', value);"
+      }
     },
     {
       "id": "M25",
       "category": "missing-config-write",
       "file": "src/main/index.ts",
       "broken": {
-        "search": "ipcMain.handle('planning:set-approval-required', async (_event, value: boolean) => {\n  await config.set('planning.approvalRequired', value);\n  return config.get('planning.approvalRequired', true);\n});",
-        "replace": "ipcMain.handle('planning:set-approval-required', async (_event, value: boolean) => {\n  return config.get('planning.approvalRequired', true);\n});"
+        "search": "ipcMain.handle('planning:set-approval-required', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  await config.set('planning.approvalRequired', value);\n  return config.get('planning.approvalRequired', true);\n});",
+        "replace": "ipcMain.handle('planning:set-approval-required', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  return config.get('planning.approvalRequired', true);\n});"
       },
       "control": {
-        "search": "ipcMain.handle('planning:set-approval-required', async (_event, value: boolean) => {\n  return config.get('planning.approvalRequired', true);\n});",
-        "replace": "ipcMain.handle('planning:set-approval-required', async (_event, value: boolean) => {\n  await config.set('planning.approvalRequired', value);\n  return config.get('planning.approvalRequired', true);\n});"
+        "search": "ipcMain.handle('planning:set-approval-required', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  return config.get('planning.approvalRequired', true);\n});",
+        "replace": "ipcMain.handle('planning:set-approval-required', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  await config.set('planning.approvalRequired', value);\n  return config.get('planning.approvalRequired', true);\n});"
       }
     },
     {
@@ -205,27 +331,39 @@
       "category": "missing-config-write",
       "file": "src/main/index.ts",
       "broken": {
-        "search": "ipcMain.handle('planning:set-single-turn', async (_event, value: boolean) => {\n  await config.set('planning.singleTurn', value);\n  return config.get('planning.singleTurn', true);\n});",
-        "replace": "ipcMain.handle('planning:set-single-turn', async (_event, value: boolean) => {\n  return config.get('planning.singleTurn', true);\n});"
+        "search": "ipcMain.handle('planning:set-single-turn', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  await config.set('planning.singleTurn', value);\n  return config.get('planning.singleTurn', true);\n});",
+        "replace": "ipcMain.handle('planning:set-single-turn', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  return config.get('planning.singleTurn', true);\n});"
       },
       "control": {
-        "search": "ipcMain.handle('planning:set-single-turn', async (_event, value: boolean) => {\n  return config.get('planning.singleTurn', true);\n});",
-        "replace": "ipcMain.handle('planning:set-single-turn', async (_event, value: boolean) => {\n  await config.set('planning.singleTurn', value);\n  return config.get('planning.singleTurn', true);\n});"
+        "search": "ipcMain.handle('planning:set-single-turn', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  return config.get('planning.singleTurn', true);\n});",
+        "replace": "ipcMain.handle('planning:set-single-turn', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  await config.set('planning.singleTurn', value);\n  return config.get('planning.singleTurn', true);\n});"
       }
     },
     {
       "id": "M27",
       "category": "unknown-dynamic",
       "file": "src/preload/index.ts",
-      "broken": { "search": "  setBudgetCap: (value: number) => ipcRenderer.invoke('planning:set-budget-cap', value),", "replace": "  setBudgetCap: (value: number) => ipcRenderer.invoke(String('planning:set-budget-cap'), value)," },
-      "control": { "search": "  setBudgetCap: (value: number) => ipcRenderer.invoke(String('planning:set-budget-cap'), value),", "replace": "  setBudgetCap: (value: number) => ipcRenderer.invoke('planning:set-budget-cap', value)," }
+      "broken": {
+        "search": "  setBudgetCap: (value: number) => ipcRenderer.invoke('planning:set-budget-cap', value),",
+        "replace": "  setBudgetCap: (value: number) => ipcRenderer.invoke(String('planning:set-budget-cap'), value),"
+      },
+      "control": {
+        "search": "  setBudgetCap: (value: number) => ipcRenderer.invoke(String('planning:set-budget-cap'), value),",
+        "replace": "  setBudgetCap: (value: number) => ipcRenderer.invoke('planning:set-budget-cap', value),"
+      }
     },
     {
       "id": "M28",
       "category": "unknown-dynamic",
       "file": "src/preload/index.ts",
-      "broken": { "search": "  setReasoningEffort: (value: string) => ipcRenderer.invoke('planning:set-reasoning-effort', value),", "replace": "  setReasoningEffort: (value: string) => ipcRenderer.invoke(String('planning:set-reasoning-effort'), value)," },
-      "control": { "search": "  setReasoningEffort: (value: string) => ipcRenderer.invoke(String('planning:set-reasoning-effort'), value),", "replace": "  setReasoningEffort: (value: string) => ipcRenderer.invoke('planning:set-reasoning-effort', value)," }
+      "broken": {
+        "search": "  setReasoningEffort: (value: string) => ipcRenderer.invoke('planning:set-reasoning-effort', value),",
+        "replace": "  setReasoningEffort: (value: string) => ipcRenderer.invoke(String('planning:set-reasoning-effort'), value),"
+      },
+      "control": {
+        "search": "  setReasoningEffort: (value: string) => ipcRenderer.invoke(String('planning:set-reasoning-effort'), value),",
+        "replace": "  setReasoningEffort: (value: string) => ipcRenderer.invoke('planning:set-reasoning-effort', value),"
+      }
     },
     {
       "id": "M29",
@@ -244,55 +382,130 @@
       "id": "M30",
       "category": "missing-ipc-binding",
       "file": "src/renderer/App.tsx",
-      "broken": { "search": "      await window.planning.setSingleTurn(value);", "replace": "      await window.planning.missingSingleTurn(value);" },
-      "control": { "search": "      await window.planning.missingSingleTurn(value);", "replace": "      await window.planning.setSingleTurn(value);" }
+      "broken": {
+        "search": "      await window.planning.setSingleTurn(value);",
+        "replace": "      await window.planning.missingSingleTurn(value);"
+      },
+      "control": {
+        "search": "      await window.planning.missingSingleTurn(value);",
+        "replace": "      await window.planning.setSingleTurn(value);"
+      }
     },
     {
       "id": "M31",
       "category": "inverted-value",
       "file": "src/main/index.ts",
-      "broken": { "search": "  await config.set('planning.approvalRequired', value);", "replace": "  await config.set('planning.approvalRequired', !value);" },
-      "control": { "search": "  await config.set('planning.approvalRequired', !value);", "replace": "  await config.set('planning.approvalRequired', value);" }
+      "broken": {
+        "search": "  await config.set('planning.approvalRequired', value);",
+        "replace": "  await config.set('planning.approvalRequired', !value);"
+      },
+      "control": {
+        "search": "  await config.set('planning.approvalRequired', !value);",
+        "replace": "  await config.set('planning.approvalRequired', value);"
+      }
     },
     {
       "id": "M32",
       "category": "lost-false",
       "file": "src/main/index.ts",
-      "broken": { "search": "  await config.set('planning.detection', value);", "replace": "  await config.set('planning.detection', false);" },
-      "control": { "search": "  await config.set('planning.detection', false);", "replace": "  await config.set('planning.detection', value);" }
+      "broken": {
+        "search": "  await config.set('planning.detection', value);",
+        "replace": "  await config.set('planning.detection', false);"
+      },
+      "control": {
+        "search": "  await config.set('planning.detection', false);",
+        "replace": "  await config.set('planning.detection', value);"
+      }
     },
     {
       "id": "M33",
       "category": "changed-default",
       "file": "src/renderer/App.tsx",
-      "broken": { "search": "  const [liveExecution, setLiveExecution] = useState(false);", "replace": "  const [liveExecution, setLiveExecution] = useState(true);" },
-      "control": { "search": "  const [liveExecution, setLiveExecution] = useState(true);", "replace": "  const [liveExecution, setLiveExecution] = useState(false);" }
+      "broken": {
+        "search": "  const [liveExecution, setLiveExecution] = useState(false);",
+        "replace": "  const [liveExecution, setLiveExecution] = useState(true);"
+      },
+      "control": {
+        "search": "  const [liveExecution, setLiveExecution] = useState(true);",
+        "replace": "  const [liveExecution, setLiveExecution] = useState(false);"
+      }
     },
     {
       "id": "M34",
       "category": "stale-ui-after-failed-save",
       "file": "src/renderer/App.tsx",
-      "broken": { "search": "    } catch {\n      setSingleTurn(await window.planning.getSingleTurn());\n    }", "replace": "    } catch {\n      setSingleTurn(value);\n    }" },
-      "control": { "search": "    } catch {\n      setSingleTurn(value);\n    }", "replace": "    } catch {\n      setSingleTurn(await window.planning.getSingleTurn());\n    }" }
+      "broken": {
+        "search": "    } catch {\n      setSingleTurn(await window.planning.getSingleTurn());\n    }",
+        "replace": "    } catch {\n      setSingleTurn(value);\n    }"
+      },
+      "control": {
+        "search": "    } catch {\n      setSingleTurn(value);\n    }",
+        "replace": "    } catch {\n      setSingleTurn(await window.planning.getSingleTurn());\n    }"
+      }
     },
     {
       "id": "M35",
       "category": "orphaned-duplicate-setting",
       "file": "src/main/advanced.ts",
-      "broken": { "search": "  await config.set('planning.offlineContainer', value);", "replace": "  await config.set('planning.offlineContainer', value);\n  await config.set('planning.offlineContainer', value);" },
-      "control": { "search": "  await config.set('planning.offlineContainer', value);\n  await config.set('planning.offlineContainer', value);", "replace": "  await config.set('planning.offlineContainer', value);" }
+      "broken": {
+        "search": "  await config.set('planning.offlineContainer', value);",
+        "replace": "  await config.set('planning.offlineContainer', value);\n  await config.set('planning.offlineContainer', value);"
+      },
+      "control": {
+        "search": "  await config.set('planning.offlineContainer', value);\n  await config.set('planning.offlineContainer', value);",
+        "replace": "  await config.set('planning.offlineContainer', value);"
+      }
     },
     {
       "id": "M36",
       "category": "missing-config-write",
       "file": "src/main/advanced.ts",
       "broken": {
-        "search": "ipcMain.handle('planning:set-attachment-transfer', async (_event, value: boolean) => {\n  await config.set('planning.attachmentTransfer', value);\n  return config.get('planning.attachmentTransfer', false);\n});",
-        "replace": "ipcMain.handle('planning:set-attachment-transfer', async (_event, value: boolean) => {\n  return config.get('planning.attachmentTransfer', false);\n});"
+        "search": "ipcMain.handle('planning:set-attachment-transfer', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  await config.set('planning.attachmentTransfer', value);\n  return config.get('planning.attachmentTransfer', false);\n});",
+        "replace": "ipcMain.handle('planning:set-attachment-transfer', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  return config.get('planning.attachmentTransfer', false);\n});"
       },
       "control": {
-        "search": "ipcMain.handle('planning:set-attachment-transfer', async (_event, value: boolean) => {\n  return config.get('planning.attachmentTransfer', false);\n});",
-        "replace": "ipcMain.handle('planning:set-attachment-transfer', async (_event, value: boolean) => {\n  await config.set('planning.attachmentTransfer', value);\n  return config.get('planning.attachmentTransfer', false);\n});"
+        "search": "ipcMain.handle('planning:set-attachment-transfer', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  return config.get('planning.attachmentTransfer', false);\n});",
+        "replace": "ipcMain.handle('planning:set-attachment-transfer', async (_event, value: boolean) => {\n  if (!validateSender(_event)) return null;\n  await config.set('planning.attachmentTransfer', value);\n  return config.get('planning.attachmentTransfer', false);\n});"
+      }
+    },
+    {
+      "id": "M37",
+      "category": "missing-sender-validation",
+      "file": "src/main/index.ts",
+      "broken": {
+        "search": "  if (!validateSender(_event)) return null;\n  await config.set('planning.detection', value);",
+        "replace": "  await config.set('planning.detection', value);"
+      },
+      "control": {
+        "search": "  await config.set('planning.detection', value);",
+        "replace": "  if (!validateSender(_event)) return null;\n  await config.set('planning.detection', value);"
+      }
+    },
+    {
+      "id": "M38",
+      "category": "unsafe-context-bridge",
+      "file": "src/preload/index.ts",
+      "broken": {
+        "search": "contextBridge.exposeInMainWorld('planning', planningApi);",
+        "replace": "contextBridge.exposeInMainWorld('planning', ipcRenderer);"
+      },
+      "control": {
+        "search": "contextBridge.exposeInMainWorld('planning', ipcRenderer);",
+        "replace": "contextBridge.exposeInMainWorld('planning', planningApi);"
+      }
+    },
+    {
+      "id": "M39",
+      "category": "missing-sender-validation",
+      "file": "src/main/advanced.ts",
+      "broken": {
+        "search": "  if (!validateSender(_event)) return null;\n  await config.set('planning.offlineContainer', value);",
+        "replace": "  await config.set('planning.offlineContainer', value);"
+      },
+      "control": {
+        "search": "  await config.set('planning.offlineContainer', value);",
+        "replace": "  if (!validateSender(_event)) return null;\n  await config.set('planning.offlineContainer', value);"
       }
     }
   ]

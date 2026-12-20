@@ -1,11 +1,15 @@
-ControlTrace verification workspace: /tmp/controltrace-verify-odeHb9
+ControlTrace verification workspace: /tmp/controltrace-verify-QfMzxY
 $ npm ci --no-audit --no-fund (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
 
-added 3 packages in 780ms
+added 3 packages in 745ms
 $ npm run clean (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
 
 > controltrace@1.0.0 clean
 > node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
+$ npm run typecheck (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
+
+> controltrace@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
 $ npm run build (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
 
 > controltrace@1.0.0 build
@@ -20,77 +24,86 @@ $ npm test (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
 > tsc -p tsconfig.json
 
 TAP version 13
-# Subtest: independent oracle: correct controls, 36 mutations, and renamed controls
-ok 1 - independent oracle: correct controls, 36 mutations, and renamed controls
+# Subtest: independent oracle: correct controls, labeled mutations, and renamed controls
+ok 1 - independent oracle: correct controls, labeled mutations, and renamed controls
   ---
-  duration_ms: 4036.545384
+  duration_ms: 28459.228048
   type: 'test'
   ...
 # Subtest: runtime JSONL needs a positive witness and a negative control
 ok 2 - runtime JSONL needs a positive witness and a negative control
   ---
-  duration_ms: 46.610087
+  duration_ms: 760.267167
   type: 'test'
   ...
 # Subtest: inventory caps, cancellation, and external symlink rejection
 ok 3 - inventory caps, cancellation, and external symlink rejection
   ---
-  duration_ms: 8.594412
+  duration_ms: 274.539596
   type: 'test'
   ...
 # Subtest: HTML escaping, snapshot suppressions, and compact CLI responses
 ok 4 - HTML escaping, snapshot suppressions, and compact CLI responses
   ---
-  duration_ms: 865.1541
+  duration_ms: 1702.261644
   type: 'test'
   ...
 # Subtest: aliases, re-exports, optional chaining, partial updates, switches, and redaction
 ok 5 - aliases, re-exports, optional chaining, partial updates, switches, and redaction
   ---
-  duration_ms: 15.846323
+  duration_ms: 162.175623
+  type: 'test'
+  ...
+# Subtest: SARIF output is standards-shaped and CLI-compatible
+ok 6 - SARIF output is standards-shaped and CLI-compatible
+  ---
+  duration_ms: 962.365097
   type: 'test'
   ...
 # Subtest: large unrelated inventories remain partial and bounded
-ok 6 - large unrelated inventories remain partial and bounded
+ok 7 - large unrelated inventories remain partial and bounded
   ---
-  duration_ms: 28.135972
+  duration_ms: 155.562935
   type: 'test'
   ...
-1..6
-# tests 6
+1..7
+# tests 7
 # suites 0
-# pass 6
+# pass 7
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 5387.642359
-Synthetic report generated: 183 nodes, 358 edges, 12 findings
-$ npm pack --pack-destination /tmp/controltrace-verify-odeHb9/pack (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
+# duration_ms 32877.643367
+Synthetic report generated: 219 nodes, 430 edges, 12 findings
+$ npm pack --pack-destination /tmp/controltrace-verify-QfMzxY/pack (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
 controltrace-1.0.0.tgz
 npm notice
 npm notice 📦  controltrace@1.0.0
 npm notice Tarball Contents
+npm notice 539B CHANGELOG.md
+npm notice 1.5kB CONTRIBUTING.md
 npm notice 1.1kB LICENSE
-npm notice 4.4kB README.md
+npm notice 4.8kB README.md
+npm notice 838B SECURITY.md
 npm notice 1.2kB config/patterns.json
 npm notice 252B config/suppressions.example.json
 npm notice 204B dist/analyzer.d.ts
 npm notice 257B dist/analyzer.d.ts.map
-npm notice 43.3kB dist/analyzer.js
-npm notice 41.6kB dist/analyzer.js.map
+npm notice 48.5kB dist/analyzer.js
+npm notice 46.1kB dist/analyzer.js.map
 npm notice 64B dist/cli.d.ts
 npm notice 100B dist/cli.d.ts.map
-npm notice 8.2kB dist/cli.js
-npm notice 7.7kB dist/cli.js.map
+npm notice 8.3kB dist/cli.js
+npm notice 7.8kB dist/cli.js.map
 npm notice 330B dist/diff.d.ts
 npm notice 346B dist/diff.d.ts.map
 npm notice 1.2kB dist/diff.js
 npm notice 1.6kB dist/diff.js.map
-npm notice 624B dist/index.d.ts
-npm notice 574B dist/index.d.ts.map
-npm notice 413B dist/index.js
-npm notice 418B dist/index.js.map
+npm notice 639B dist/index.d.ts
+npm notice 584B dist/index.d.ts.map
+npm notice 428B dist/index.js
+npm notice 428B dist/index.js.map
 npm notice 584B dist/inventory.d.ts
 npm notice 649B dist/inventory.d.ts.map
 npm notice 3.9kB dist/inventory.js
@@ -99,63 +112,73 @@ npm notice 227B dist/patterns.d.ts
 npm notice 263B dist/patterns.d.ts.map
 npm notice 948B dist/patterns.js
 npm notice 1.0kB dist/patterns.js.map
-npm notice 475B dist/report.d.ts
-npm notice 460B dist/report.d.ts.map
-npm notice 6.6kB dist/report.js
-npm notice 6.3kB dist/report.js.map
+npm notice 563B dist/report.d.ts
+npm notice 539B dist/report.d.ts.map
+npm notice 8.7kB dist/report.js
+npm notice 8.2kB dist/report.js.map
 npm notice 218B dist/runtime.d.ts
 npm notice 265B dist/runtime.d.ts.map
 npm notice 4.6kB dist/runtime.js
 npm notice 4.6kB dist/runtime.js.map
-npm notice 4.6kB dist/types.d.ts
-npm notice 4.5kB dist/types.d.ts.map
+npm notice 4.7kB dist/types.d.ts
+npm notice 4.6kB dist/types.d.ts.map
 npm notice 187B dist/types.js
 npm notice 214B dist/types.js.map
-npm notice 963B dist/util.d.ts
-npm notice 992B dist/util.d.ts.map
-npm notice 3.3kB dist/util.js
-npm notice 3.7kB dist/util.js.map
-npm notice 961B package.json
+npm notice 879B dist/util.d.ts
+npm notice 929B dist/util.d.ts.map
+npm notice 2.9kB dist/util.js
+npm notice 3.4kB dist/util.js.map
+npm notice 3.0kB docs/ARCHITECTURE.md
+npm notice 1.6kB docs/INTEGRATION.md
+npm notice 991B docs/JSONL.md
+npm notice 2.0kB docs/LIMITATIONS.md
+npm notice 2.5kB docs/RESEARCH.md
+npm notice 1.1kB package.json
 npm notice 1.0kB schemas/patterns.schema.json
-npm notice 5.8kB schemas/report.schema.json
+npm notice 6.0kB schemas/report.schema.json
 npm notice 802B schemas/runtime-event.schema.json
 npm notice 258B schemas/runtime-jsonl.schema.json
+npm notice 1.1kB schemas/sarif.profile.schema.json
 npm notice Tarball Details
 npm notice name: controltrace
 npm notice version: 1.0.0
 npm notice filename: controltrace-1.0.0.tgz
-npm notice package size: 38.0 kB
-npm notice unpacked size: 176.5 kB
-npm notice shasum: b8fbe0d46a27deaf64b6716afca54699b01747dd
-npm notice integrity: sha512-UkwncmdAKwx+P[...]xnIHqF2BxbVnQ==
-npm notice total files: 49
+npm notice package size: 46.2 kB
+npm notice unpacked size: 205.0 kB
+npm notice shasum: b31cd94908dd617eca16aa57660016eb25ff2b44
+npm notice integrity: sha512-pXaxbOSr1P++r[...]mAzAtcVRoLxpA==
+npm notice total files: 58
 npm notice
-$ npm install /tmp/controltrace-verify-odeHb9/pack/controltrace-1.0.0.tgz --no-audit --no-fund (cwd: /tmp/controltrace-verify-odeHb9/consumer)
+$ npm install /tmp/controltrace-verify-QfMzxY/pack/controltrace-1.0.0.tgz --no-audit --no-fund (cwd: /tmp/controltrace-verify-QfMzxY/consumer)
 
 added 2 packages in 1s
-$ /usr/bin/node --input-type=module -e import { analyze } from 'controltrace'; const report = await analyze(process.argv[1]); if (!report.stats.nodeCount) throw new Error('empty report'); console.log('external consumer:', report.stats.nodeCount, 'nodes'); /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/fixtures/app (cwd: /tmp/controltrace-verify-odeHb9/consumer)
-external consumer: 183 nodes
-$ /usr/bin/node /tmp/controltrace-verify-odeHb9/consumer/node_modules/controltrace/dist/cli.js --version (cwd: /tmp/controltrace-verify-odeHb9/consumer)
+$ /usr/bin/node --input-type=module -e import { analyze } from 'controltrace'; const report = await analyze(process.argv[1]); if (!report.stats.nodeCount) throw new Error('empty report'); console.log('external consumer:', report.stats.nodeCount, 'nodes'); /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/fixtures/app (cwd: /tmp/controltrace-verify-QfMzxY/consumer)
+external consumer: 219 nodes
+$ /usr/bin/node /tmp/controltrace-verify-QfMzxY/consumer/node_modules/controltrace/dist/cli.js --version (cwd: /tmp/controltrace-verify-QfMzxY/consumer)
 1.0.0
-$ npm ci --omit=dev --no-audit --no-fund (cwd: /tmp/controltrace-verify-odeHb9/standalone)
+$ npm ci --omit=dev --no-audit --no-fund (cwd: /tmp/controltrace-verify-QfMzxY/standalone)
 
-added 1 package in 902ms
-$ /usr/bin/node dist/cli.js analyze /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/fixtures/app --format summary (cwd: /tmp/controltrace-verify-odeHb9/standalone)
+added 1 package in 913ms
+$ /usr/bin/node dist/cli.js analyze /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/fixtures/app --format summary (cwd: /tmp/controltrace-verify-QfMzxY/standalone)
 # ControlTrace agent summary
 
-Analyzed 13 files with 183 nodes and 358 edges.
+Analyzed 14 files with 219 nodes and 430 edges.
 0 genuine-bug findings; 2 unknown or dynamic findings.
 
 Runtime verification: not requested.
 Saved preferences are not treated as proof of runtime effect.
-$ zip -qr /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/ControlTrace-source.zip . (cwd: /tmp/controltrace-verify-odeHb9/source-stage)
-$ zip -qr /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/dist.zip . (cwd: /tmp/controltrace-verify-odeHb9/dist-stage)
-$ unzip -q /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/ControlTrace-source.zip -d /tmp/controltrace-verify-odeHb9/extracted-source (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
-Manifest verified: /tmp/controltrace-verify-odeHb9/extracted-source (48 files)
-$ npm ci --no-audit --no-fund (cwd: /tmp/controltrace-verify-odeHb9/extracted-source)
+$ zip -qr /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/ControlTrace-source.zip . (cwd: /tmp/controltrace-verify-QfMzxY/source-stage)
+$ zip -qr /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/dist.zip . (cwd: /tmp/controltrace-verify-QfMzxY/dist-stage)
+$ unzip -q /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/ControlTrace-source.zip -d /tmp/controltrace-verify-QfMzxY/extracted-source (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
+Manifest verified: /tmp/controltrace-verify-QfMzxY/extracted-source (54 files)
+$ npm ci --no-audit --no-fund (cwd: /tmp/controltrace-verify-QfMzxY/extracted-source)
 
-added 3 packages in 958ms
-$ npm test (cwd: /tmp/controltrace-verify-odeHb9/extracted-source)
+added 3 packages in 983ms
+$ npm run typecheck (cwd: /tmp/controltrace-verify-QfMzxY/extracted-source)
+
+> controltrace@1.0.0 typecheck
+> tsc -p tsconfig.json --noEmit
+$ npm test (cwd: /tmp/controltrace-verify-QfMzxY/extracted-source)
 
 > controltrace@1.0.0 test
 > npm run build && node --test test/*.test.mjs
@@ -165,60 +188,66 @@ $ npm test (cwd: /tmp/controltrace-verify-odeHb9/extracted-source)
 > tsc -p tsconfig.json
 
 TAP version 13
-# Subtest: independent oracle: correct controls, 36 mutations, and renamed controls
-ok 1 - independent oracle: correct controls, 36 mutations, and renamed controls
+# Subtest: independent oracle: correct controls, labeled mutations, and renamed controls
+ok 1 - independent oracle: correct controls, labeled mutations, and renamed controls
   ---
-  duration_ms: 4186.911543
+  duration_ms: 36926.376389
   type: 'test'
   ...
 # Subtest: runtime JSONL needs a positive witness and a negative control
 ok 2 - runtime JSONL needs a positive witness and a negative control
   ---
-  duration_ms: 76.332313
+  duration_ms: 1079.754763
   type: 'test'
   ...
 # Subtest: inventory caps, cancellation, and external symlink rejection
 ok 3 - inventory caps, cancellation, and external symlink rejection
   ---
-  duration_ms: 12.016616
+  duration_ms: 360.023771
   type: 'test'
   ...
 # Subtest: HTML escaping, snapshot suppressions, and compact CLI responses
 ok 4 - HTML escaping, snapshot suppressions, and compact CLI responses
   ---
-  duration_ms: 1318.024101
+  duration_ms: 2746.115406
   type: 'test'
   ...
 # Subtest: aliases, re-exports, optional chaining, partial updates, switches, and redaction
 ok 5 - aliases, re-exports, optional chaining, partial updates, switches, and redaction
   ---
-  duration_ms: 34.705787
+  duration_ms: 244.711984
+  type: 'test'
+  ...
+# Subtest: SARIF output is standards-shaped and CLI-compatible
+ok 6 - SARIF output is standards-shaped and CLI-compatible
+  ---
+  duration_ms: 1175.814372
   type: 'test'
   ...
 # Subtest: large unrelated inventories remain partial and bounded
-ok 6 - large unrelated inventories remain partial and bounded
+ok 7 - large unrelated inventories remain partial and bounded
   ---
-  duration_ms: 44.936679
+  duration_ms: 244.238686
   type: 'test'
   ...
-1..6
-# tests 6
+1..7
+# tests 7
 # suites 0
-# pass 6
+# pass 7
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 6115.52566
-$ unzip -q /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/dist.zip -d /tmp/controltrace-verify-odeHb9/extracted-dist (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
-Manifest verified: /tmp/controltrace-verify-odeHb9/extracted-dist (54 files)
-$ npm ci --omit=dev --no-audit --no-fund (cwd: /tmp/controltrace-verify-odeHb9/extracted-dist)
+# duration_ms 43207.679885
+$ unzip -q /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/dist.zip -d /tmp/controltrace-verify-QfMzxY/extracted-dist (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
+Manifest verified: /tmp/controltrace-verify-QfMzxY/extracted-dist (59 files)
+$ npm ci --omit=dev --no-audit --no-fund (cwd: /tmp/controltrace-verify-QfMzxY/extracted-dist)
 
-added 1 package in 952ms
-$ /usr/bin/node dist/cli.js --version (cwd: /tmp/controltrace-verify-odeHb9/extracted-dist)
+added 1 package in 881ms
+$ /usr/bin/node dist/cli.js --version (cwd: /tmp/controltrace-verify-QfMzxY/extracted-dist)
 1.0.0
-$ zip -qr /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/evidence.zip . (cwd: /tmp/controltrace-verify-odeHb9/evidence-stage)
-$ unzip -q /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/evidence.zip -d /tmp/controltrace-verify-odeHb9/extracted-evidence (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
-Manifest verified: /tmp/controltrace-verify-odeHb9/extracted-evidence (10 files)
-Archives, clean extraction, manifests, npm ci, tests, build, external npm pack consumer, and standalone dist verified.
+$ zip -qr /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/evidence.zip . (cwd: /tmp/controltrace-verify-QfMzxY/evidence-stage)
+$ unzip -q /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/deliverables/evidence.zip -d /tmp/controltrace-verify-QfMzxY/extracted-evidence (cwd: /workspace/github__hohobanatu__gatsby-blog-demo/controltrace/)
+Manifest verified: /tmp/controltrace-verify-QfMzxY/extracted-evidence (11 files)
+Archives, clean extraction, manifests, npm ci, typecheck, tests, build, SARIF output, external npm pack consumer, and standalone dist verified.
 SHA256SUMS.txt is generated after this log is finalized.

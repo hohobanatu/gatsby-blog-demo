@@ -31,6 +31,7 @@ interface InternalNode extends EvidenceNode {
   rawFallback?: string;
   rawEffect?: string;
   rawEnv?: string;
+  rawHandlerBody?: string;
   handleId?: string;
 }
 
@@ -44,18 +45,15 @@ interface HandlerInfo {
   end: number;
 }
 
-interface Extraction {
-  nodes: InternalNode[];
-  edges: EvidenceEdge[];
-  handlers: HandlerInfo[];
-  sourceNodes: Map<string, InternalNode>;
-}
-
 interface TsConfigInfo {
   found: boolean;
   baseUrl?: string;
   paths: Record<string, string[]>;
   resolvedModules: number;
+  semanticReferences: number;
+  program: boolean;
+  typeChecker: boolean;
+  options: ts.CompilerOptions;
 }
 
 const booleanLiteral = (text: string | undefined): boolean | undefined => {
@@ -89,15 +87,6 @@ function propertyName(node: ts.Node | undefined): string | undefined {
   if (!node) return undefined;
   if (ts.isIdentifier(node) || ts.isStringLiteral(node) || ts.isNumericLiteral(node)) {
     return node.text;
-  }
-  return undefined;
-}
-
-function ancestorCall(node: ts.Node): ts.CallExpression | undefined {
-  let current = node.parent;
-  while (current) {
-    if (ts.isCallExpression(current)) return current;
-    current = current.parent;
   }
   return undefined;
 }
@@ -140,6 +129,8 @@ class ExtractionBuilder {
   readonly handlers: HandlerInfo[] = [];
   readonly sourceNodes = new Map<string, InternalNode>();
 
+  constructor(readonly root: string, readonly checker?: ts.TypeChecker) {}
+
   addNode(
     role: string,
     symbol: string,
@@ -161,6 +152,40 @@ class ExtractionBuilder {
     };
     this.nodes.push(node);
     return node;
+  }
+
+  addSemanticReference(call: ts.CallExpression, sourceNode: InternalNode): void {
+    if (!this.checker) return;
+    let symbol = this.checker.getSymbolAtLocation(call.expression);
+    if (!symbol && ts.isPropertyAccessExpression(call.expression)) {
+      symbol = this.checker.getSymbolAtLocation(call.expression.name);
+    }
+    if (!symbol) return;
+    if ((symbol.flags & ts.SymbolFlags.Alias) !== 0) {
+      try {
+        symbol = this.checker.getAliasedSymbol(symbol);
+      } catch {
+        return;
+      }
+    }
+    const declaration = symbol.declarations?.[0];
+    if (!declaration) return;
+    const declarationSource = declaration.getSourceFile();
+    const relative = path.relative(this.root, declarationSource.fileName).replaceAll(path.sep, '/');
+    const target = this.sourceNodes.get(relative);
+    if (!target) return;
+    const start = declaration.getStart(declarationSource);
+    const ref = sourceRef(relative, declarationSource.text, start);
+    const id = evidenceId('semantic-symbol', `${relative}:${start}:${symbol.name}`);
+    let semantic = this.nodes.find((node) => node.id === id);
+    if (!semantic) {
+      semantic = this.addNode('semantic-symbol', symbol.name, ref, start, declaration.end, {
+        status: 'proven',
+        confidence: 'medium'
+      });
+    }
+    this.addEdge(sourceNode, semantic, 'semantic-reference', 'proven', 'medium');
+    this.addEdge(semantic, target, 'semantic-declaration', 'proven', 'medium');
   }
 
   addEdge(from: InternalNode, to: InternalNode, kind: string, status: EvidenceStatus = 'proven', confidence: Confidence = 'high'): void {
@@ -231,37 +256,64 @@ function resolveModule(
 
 async function loadTsConfig(root: string): Promise<TsConfigInfo> {
   const configPath = path.join(root, 'tsconfig.json');
+  const defaults: TsConfigInfo = {
+    found: false,
+    paths: {},
+    resolvedModules: 0,
+    semanticReferences: 0,
+    program: false,
+    typeChecker: false,
+    options: {}
+  };
   try {
     const read = ts.readConfigFile(configPath, ts.sys.readFile);
-    if (read.error) return { found: false, paths: {}, resolvedModules: 0 };
+    if (read.error) return defaults;
     const parsed = ts.parseJsonConfigFileContent(read.config, ts.sys, root);
     return {
       found: true,
       baseUrl: parsed.options.baseUrl,
       paths: (parsed.options.paths ?? {}) as Record<string, string[]>,
-      resolvedModules: 0
+      resolvedModules: 0,
+      semanticReferences: 0,
+      program: false,
+      typeChecker: false,
+      options: parsed.options
     };
   } catch {
-    return { found: false, paths: {}, resolvedModules: 0 };
+    return defaults;
   }
+}
+
+function createSemanticProgram(inventory: InventoryResult, tsConfig: TsConfigInfo): ts.Program {
+  const options: ts.CompilerOptions = {
+    ...tsConfig.options,
+    noEmit: true,
+    allowJs: true,
+    skipLibCheck: true,
+    types: [],
+    baseUrl: inventory.root,
+    paths: tsConfig.paths,
+    target: ts.ScriptTarget.ES2022,
+    module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    jsx: ts.JsxEmit.ReactJSX
+  };
+  return ts.createProgram({
+    rootNames: inventory.files.map((file) => path.join(inventory.root, file)),
+    options
+  });
 }
 
 function extractFile(
   builder: ExtractionBuilder,
   file: string,
-  text: string,
+  sourceFile: ts.SourceFile,
   root: string,
   config: PatternsConfig,
   tsConfig: TsConfigInfo,
   knownFiles: Set<string>
-): ts.SourceFile {
-  const sourceFile = ts.createSourceFile(
-    file,
-    text,
-    ts.ScriptTarget.Latest,
-    true,
-    file.endsWith('.tsx') || file.endsWith('.jsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
-  );
+): void {
+  const text = sourceFile.text;
   const sourceNode = builder.sourceNodes.get(file);
   if (!sourceNode) throw new Error(`Missing source node for ${file}`);
   const compiledPatterns = config.callPatterns.map((rule) => ({ role: rule.role, regex: new RegExp(rule.regex) }));
@@ -322,6 +374,7 @@ function extractFile(
     }
 
     if (ts.isCallExpression(node)) {
+      builder.addSemanticReference(node, sourceNode);
       const expression = normalizedExpression(node.expression, sourceFile);
       for (const pattern of compiledPatterns) {
         const match = pattern.regex.exec(expression);
@@ -376,6 +429,7 @@ function extractFile(
           if (rawString !== undefined) {
             const handleNode = builder.addNode('ipc-handle', 'handle', refAt(node), node.getStart(sourceFile), node.end, {
               rawChannel: rawString,
+              rawHandlerBody: node.arguments[1]?.getText(sourceFile) ?? '',
               literalHash: literalHash(rawString),
               status: 'proven'
             });
@@ -443,6 +497,14 @@ function extractFile(
             status: 'proven'
           });
           builder.addEdge(sourceNode, exposeNode, 'preload-bridge');
+          const exposed = secondArgument?.getText(sourceFile) ?? '';
+          if (/\bipcRenderer\b/.test(exposed) && !exposed.includes('=>')) {
+            const unsafeNode = builder.addNode('unsafe-exposure', 'contextBridge', refAt(node), node.getStart(sourceFile), node.end, {
+              status: 'proven',
+              confidence: 'high'
+            });
+            builder.addEdge(exposeNode, unsafeNode, 'unsafe-bridge-exposure');
+          }
         }
       }
     }
@@ -495,7 +557,6 @@ function extractFile(
   };
 
   visit(sourceFile);
-  return sourceFile;
 }
 
 function methodOf(node: InternalNode): string {
@@ -529,6 +590,7 @@ function publicNode(node: InternalNode): EvidenceNode {
     rawFallback: _rawFallback,
     rawEffect: _rawEffect,
     rawEnv: _rawEnv,
+    rawHandlerBody: _rawHandlerBody,
     handleId: _handleId,
     ...publicValue
   } = node;
@@ -578,6 +640,8 @@ const recommendedTests: Record<string, string> = {
   'orphaned-duplicate-setting': 'Write the setting once and assert that no duplicate writer changes the same key.',
   'missing-config-write': 'Invoke the control and assert that the main handler persists a value.',
   'restart-required': 'Restart the main process after saving and assert that the runtime read observes the saved value.',
+  'unsafe-context-bridge': 'Attempt to access raw Electron IPC APIs through the exposed bridge and assert that they are unavailable.',
+  'missing-sender-validation': 'Send IPC from an untrusted frame and assert that the privileged handler rejects it.',
   'unknown-dynamic': 'Provide a deterministic channel at runtime and assert the corresponding main handler.'
 };
 
@@ -626,6 +690,22 @@ function deriveFindings(builder: ExtractionBuilder, inventory: InventoryResult, 
         node.handleId = handle.id;
         builder.addEdge(handle, node, 'main-handler');
       }
+    }
+  }
+
+  for (const exposure of nodes.filter((node) => node.role === 'unsafe-exposure')) {
+    add(finding(builder, 'unsafe-context-bridge', 'proven', 'genuine-bug', 'high',
+      'The preload bridge exposes raw Electron IPC capabilities instead of a narrow wrapper.',
+      recommendedTests['unsafe-context-bridge'] ?? 'Assert that raw IPC APIs are not exposed.', ['preload-bridge', 'unsafe-exposure'], [exposure]));
+  }
+
+  for (const handle of handles) {
+    const hasPrivilegedWrite = configWrites.some((write) => write.handleId === handle.id);
+    const validatesSender = /validateSender|senderFrame|\.sender\b/.test(handle.rawHandlerBody ?? '');
+    if (hasPrivilegedWrite && !validatesSender) {
+      add(finding(builder, 'missing-sender-validation', 'proven', 'genuine-bug', 'high',
+        'A privileged IPC handler does not validate the message sender.',
+        recommendedTests['missing-sender-validation'] ?? 'Reject untrusted IPC senders.', ['ipc-registration', 'main-handler', 'config-write'], [handle, ...configWrites.filter((write) => write.handleId === handle.id)]));
     }
   }
 
@@ -875,14 +955,27 @@ export async function analyze(target: string, options: AnalyzeOptions = {}): Pro
   });
   const sources = await readSourceFiles(inventory, options.signal);
   const tsConfig = await loadTsConfig(inventory.root);
-  const builder = new ExtractionBuilder();
+  const program = createSemanticProgram(inventory, tsConfig);
+  tsConfig.program = true;
+  tsConfig.typeChecker = true;
+  const builder = new ExtractionBuilder(inventory.root, program.getTypeChecker());
   addSourceFileNodes(builder, inventory);
   const knownFiles = new Set(inventory.files);
   for (const file of inventory.files) {
     const text = sources.get(file);
-    if (text !== undefined) extractFile(builder, file, text, inventory.root, config, tsConfig, knownFiles);
+    if (text === undefined) continue;
+    const absolute = path.join(inventory.root, file);
+    const sourceFile = program.getSourceFile(absolute) ?? ts.createSourceFile(
+      file,
+      text,
+      ts.ScriptTarget.Latest,
+      true,
+      file.endsWith('.tsx') || file.endsWith('.jsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
+    );
+    extractFile(builder, file, sourceFile, inventory.root, config, tsConfig, knownFiles);
   }
   tsConfig.resolvedModules = builder.edges.filter((edge) => edge.kind === 'import' || edge.kind === 're-export').length;
+  tsConfig.semanticReferences = builder.edges.filter((edge) => edge.kind === 'semantic-reference').length;
   finalizeReadRoles(builder);
   const findings = deriveFindings(builder, inventory, config);
   const publicNodes = builder.nodes.map(publicNode);
@@ -899,7 +992,15 @@ export async function analyze(target: string, options: AnalyzeOptions = {}): Pro
       cancelled: inventory.cancelled,
       issues: inventory.issues
     },
-    tsConfig: { ...tsConfig },
+    tsConfig: {
+      found: tsConfig.found,
+      baseUrl: tsConfig.baseUrl,
+      paths: tsConfig.paths,
+      resolvedModules: tsConfig.resolvedModules,
+      semanticReferences: tsConfig.semanticReferences,
+      program: tsConfig.program,
+      typeChecker: tsConfig.typeChecker
+    },
     nodes: publicNodes,
     edges: publicEdges,
     findings,

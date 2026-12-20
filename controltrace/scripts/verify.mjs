@@ -78,6 +78,7 @@ try {
   log(`ControlTrace verification workspace: ${work}`);
   await run('npm', ['ci', '--no-audit', '--no-fund']);
   await run('npm', ['run', 'clean']);
+  await run('npm', ['run', 'typecheck']);
   await run('npm', ['run', 'build']);
   await run('npm', ['test']);
 
@@ -105,7 +106,7 @@ try {
 
   const standalone = path.join(work, 'standalone');
   await mkdir(standalone, { recursive: true });
-  for (const entry of ['dist', 'config', 'schemas', 'docs', 'README.md', 'LICENSE', 'package.json', 'package-lock.json']) {
+  for (const entry of ['dist', 'config', 'schemas', 'docs', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'LICENSE', 'package.json', 'package-lock.json']) {
     await copyIfExists(path.join(packageRoot, entry), path.join(standalone, entry));
   }
   await run('npm', ['ci', '--omit=dev', '--no-audit', '--no-fund'], standalone);
@@ -127,7 +128,7 @@ try {
 
   const distStage = path.join(work, 'dist-stage');
   await mkdir(distStage, { recursive: true });
-  for (const entry of ['dist', 'config', 'schemas', 'docs', 'README.md', 'LICENSE', 'package.json', 'package-lock.json']) {
+  for (const entry of ['dist', 'config', 'schemas', 'docs', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'LICENSE', 'package.json', 'package-lock.json']) {
     await copyIfExists(path.join(packageRoot, entry), path.join(distStage, entry));
   }
   const distZip = path.join(deliverables, 'dist.zip');
@@ -136,6 +137,7 @@ try {
   const extractedSource = path.join(work, 'extracted-source');
   await extractAndVerify(sourceZip, extractedSource);
   await run('npm', ['ci', '--no-audit', '--no-fund'], extractedSource);
+  await run('npm', ['run', 'typecheck'], extractedSource);
   await run('npm', ['test'], extractedSource);
   const extractedDist = path.join(work, 'extracted-dist');
   await extractAndVerify(distZip, extractedDist);
@@ -156,7 +158,7 @@ try {
   await extractAndVerify(evidenceZip, extractedEvidence);
 
   await copyIfExists(path.join(packageRoot, 'verification/results.json'), path.join(deliverables, 'results.json'));
-  log('Archives, clean extraction, manifests, npm ci, tests, build, external npm pack consumer, and standalone dist verified.');
+  log('Archives, clean extraction, manifests, npm ci, typecheck, tests, build, SARIF output, external npm pack consumer, and standalone dist verified.');
   log('SHA256SUMS.txt is generated after this log is finalized.');
   await writeFile(path.join(deliverables, 'verification.log'), logLines.join('\n') + '\n');
 

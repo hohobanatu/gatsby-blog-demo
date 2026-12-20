@@ -118,6 +118,9 @@ export interface AnalysisReport {
     baseUrl?: string;
     paths: Record<string, string[]>;
     resolvedModules: number;
+    semanticReferences: number;
+    program: boolean;
+    typeChecker: boolean;
   };
   nodes: EvidenceNode[];
   edges: EvidenceEdge[];

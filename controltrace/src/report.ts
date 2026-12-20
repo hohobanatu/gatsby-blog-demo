@@ -88,6 +88,58 @@ export function reportToJsonl(report: AnalysisReport): string[] {
   return lines;
 }
 
+export function reportToSarif(report: AnalysisReport): Record<string, unknown> {
+  const categories = [...new Set(report.findings.map((finding) => finding.category))].sort();
+  const rules = categories.map((category) => ({
+    id: category,
+    name: category,
+    shortDescription: { text: `ControlTrace detected ${category}.` }
+  }));
+  const results = report.findings.map((finding) => ({
+    ruleId: finding.category,
+    level: finding.status === 'unknown' || finding.status === 'dynamic' ? 'note' : finding.status === 'conditional' || finding.status === 'inferred' ? 'warning' : 'error',
+    message: { text: finding.message },
+    locations: [
+      {
+        physicalLocation: {
+          artifactLocation: { uri: finding.ref.file.split('/').map(encodeURIComponent).join('/') },
+          region: { startLine: finding.ref.line, startColumn: finding.ref.column }
+        }
+      }
+    ],
+    properties: {
+      evidenceIds: finding.evidenceIds,
+      shortestBrokenChain: finding.shortestBrokenChain,
+      status: finding.status,
+      classification: finding.classification,
+      confidence: finding.confidence,
+      chain: finding.chain,
+      recommendedTest: finding.recommendedTest
+    }
+  }));
+  return {
+    version: '2.1.0',
+    $schema: 'https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json',
+    runs: [
+      {
+        tool: {
+          driver: {
+            name: report.tool.name,
+            version: report.tool.version,
+            rules
+          }
+        },
+        results,
+        properties: {
+          stats: report.stats,
+          filesAnalyzed: report.target.filesAnalyzed,
+          inventoryTruncated: report.target.truncated
+        }
+      }
+    ]
+  };
+}
+
 export function agentSummary(report: AnalysisReport): string {
   const actionable = report.findings.filter((finding) => finding.classification === 'genuine-bug');
   return [
@@ -107,6 +159,7 @@ export async function writeReports(report: AnalysisReport, outputDirectory: stri
     writeFile(path.join(outputDirectory, 'report.html'), reportToHtml(report), 'utf8'),
     writeFile(path.join(outputDirectory, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8'),
     writeFile(path.join(outputDirectory, 'report.md'), reportToMarkdown(report), 'utf8'),
+    writeFile(path.join(outputDirectory, 'report.sarif'), JSON.stringify(reportToSarif(report), null, 2) + '\n', 'utf8'),
     writeFile(path.join(outputDirectory, 'agent-summary.md'), agentSummary(report), 'utf8'),
     writeFile(path.join(outputDirectory, 'evidence.jsonl'), reportToJsonl(report).join('\n') + '\n', 'utf8')
   ]);

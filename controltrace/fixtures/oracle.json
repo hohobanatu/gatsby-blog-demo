@@ -189,6 +189,21 @@
       "id": "M36",
       "category": "missing-config-write",
       "control": "no-actionable"
+    },
+    {
+      "id": "M37",
+      "category": "missing-sender-validation",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M38",
+      "category": "unsafe-context-bridge",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M39",
+      "category": "missing-sender-validation",
+      "control": "no-actionable"
     }
   ]
 }
