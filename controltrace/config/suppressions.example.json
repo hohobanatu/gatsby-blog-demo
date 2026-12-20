@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "controltrace-suppressions/1",
+  "suppressions": [
+    {
+      "findingId": "example-finding-id",
+      "rationale": "Intentionally disabled experiment; tracked separately.",
+      "expires": "2027-01-01T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "controltrace-oracle/1",
+  "negativeControls": [
+    {
+      "name": "correct-fixture",
+      "expectedActionable": 0,
+      "allowedUnknown": [
+        "unknown-dynamic"
+      ]
+    }
+  ],
+  "expectations": [
+    {
+      "id": "M01",
+      "category": "no-op-handler",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M02",
+      "category": "no-op-handler",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M03",
+      "category": "missing-ipc-binding",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M04",
+      "category": "missing-ipc-binding",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M05",
+      "category": "mismatched-key",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M06",
+      "category": "mismatched-key",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M07",
+      "category": "inverted-value",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M08",
+      "category": "inverted-value",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M09",
+      "category": "lost-false",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M10",
+      "category": "lost-false",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M11",
+      "category": "stale-load-overrides-recent-save",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M12",
+      "category": "stale-load-overrides-recent-save",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M13",
+      "category": "changed-default",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M14",
+      "category": "changed-default",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M15",
+      "category": "environment-override",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M16",
+      "category": "environment-override",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M17",
+      "category": "hidden-gate",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M18",
+      "category": "hidden-gate",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M19",
+      "category": "ignored-runtime-read",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M20",
+      "category": "ignored-runtime-read",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M21",
+      "category": "stale-ui-after-failed-save",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M22",
+      "category": "stale-ui-after-failed-save",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M23",
+      "category": "orphaned-duplicate-setting",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M24",
+      "category": "orphaned-duplicate-setting",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M25",
+      "category": "missing-config-write",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M26",
+      "category": "missing-config-write",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M27",
+      "category": "unknown-dynamic",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M28",
+      "category": "unknown-dynamic",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M29",
+      "category": "no-op-handler",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M30",
+      "category": "missing-ipc-binding",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M31",
+      "category": "inverted-value",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M32",
+      "category": "lost-false",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M33",
+      "category": "changed-default",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M34",
+      "category": "stale-ui-after-failed-save",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M35",
+      "category": "orphaned-duplicate-setting",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M36",
+      "category": "missing-config-write",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M37",
+      "category": "missing-sender-validation",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M38",
+      "category": "unsafe-context-bridge",
+      "control": "no-actionable"
+    },
+    {
+      "id": "M39",
+      "category": "missing-sender-validation",
+      "control": "no-actionable"
+    }
+  ]
+}

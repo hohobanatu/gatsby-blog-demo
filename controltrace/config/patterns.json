@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "controltrace-patterns/1",
+  "stateHooks": ["useState"],
+  "callPatterns": [
+    {
+      "role": "ui-call",
+      "regex": "^window\\.(?<bridge>[A-Za-z_$][\\w$]*)\\.(?<method>[A-Za-z_$][\\w$]*)$"
+    },
+    {
+      "role": "preload-invoke",
+      "regex": "^ipcRenderer\\.invoke$"
+    },
+    {
+      "role": "main-handle",
+      "regex": "^ipcMain\\.handle$"
+    },
+    {
+      "role": "config-write",
+      "regex": "^(?:config|store|settings)\\.(?<method>set)$"
+    },
+    {
+      "role": "config-update",
+      "regex": "^(?:config|store|settings)\\.(?<method>update)$"
+    },
+    {
+      "role": "config-read",
+      "regex": "^(?:config|store|settings)\\.(?<method>get)$"
+    },
+    {
+      "role": "config-load",
+      "regex": "^(?:config|store|settings)\\.(?<method>load)$"
+    },
+    {
+      "role": "bridge-expose",
+      "regex": "^contextBridge\\.exposeInMainWorld$"
+    }
+  ],
+  "defaultIgnores": [
+    "node_modules",
+    ".git",
+    "dist",
+    "build",
+    "coverage",
+    ".next",
+    "out"
+  ],
+  "supersededPattern": "legacy|superseded|deprecated",
+  "maxTruthTableFlags": 4,
+  "maxFiles": 2000,
+  "maxSemanticReferences": 5000,
+  "maxFunctionSummaries": 2000,
+  "maxResponseBytes": 65536
+}

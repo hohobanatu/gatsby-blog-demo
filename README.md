@@ -1,50 +1,33 @@
-# Gatsby Blog Website
+# ControlTrace
 
-This repo contains a static website written with [GatsbyJS](https://www.gatsbyjs.org/), integrated with content coming from [DatoCMS](https://www.datocms.com).
+ControlTrace is a standalone, read-only static analyzer for React/Electron TypeScript desktop applications. It builds an evidence graph from controlled UI input through event handlers, preload bridges, IPC channels, main handlers, persistence, runtime reads, execution branches, observable effects, and reverse UI readback.
 
-[See the live demo](https://datocms-gatsby-blog-demo.netlify.app/)
+## Repository information
 
-If you want to use try this out yourself, you first need to set up a project on DatoCMS which will host your data.
+- **ControlTrace source and documentation:** [`controltrace/`](controltrace/README.md)
+- **Delivery-host note:** this GitHub repository was originally a Gatsby blog demo. Those legacy Gatsby files are unrelated to ControlTrace, are not dependencies, and are not analysis targets. They are preserved only because this repository is used as the delivery host for the ControlTrace change.
+- **Analyzer safety:** ControlTrace does not execute target applications or their npm scripts, perform network requests during analysis, start background services, or collect telemetry.
 
-You can [sign up for a free account](https://dashboard.datocms.com/signup) and then you can simply click this button:
+## Quick start
 
-[![Deploy with DatoCMS](https://dashboard.datocms.com/deploy/button.svg)](https://dashboard.datocms.com/deploy?repo=datocms/gatsby-blog-demo:main)
-
-## Repo usage
-
-First, install the dependencies of this project:
-
-```
-yarn install
-```
-
-Add an `.env` file containing the read-only API token of your DatoCMS site:
-
-```
-echo 'DATO_API_TOKEN=abc123' >> .env
+```bash
+cd controltrace
+npm ci
+npm run typecheck
+npm test
+node dist/cli.js analyze /path/to/desktop-app --output ./controltrace-report
 ```
 
-Then, to run this website in development mode (with live-reload):
+The package provides a CLI, library API, declarative patterns, JSON Schemas, compact JSONL, HTML/JSON/Markdown reports, and SARIF 2.1.0 output.
 
-```
-yarn develop
-```
+## Documentation
 
-To build the final, production ready static website:
+- [ControlTrace README](controltrace/README.md)
+- [Architecture](controltrace/docs/ARCHITECTURE.md)
+- [Research and design rationale](controltrace/docs/RESEARCH.md)
+- [Integration guide](controltrace/docs/INTEGRATION.md)
+- [Limitations](controltrace/docs/LIMITATIONS.md)
+- [Contributing](controltrace/CONTRIBUTING.md)
+- [Security policy](controltrace/SECURITY.md)
 
-```
-yarn build
-```
-
-The final result will be saved in the `public` directory.
-
-## About
-
-The goal of this project is to show how easily you can create static sites using the content (text, images, links, etc.) stored on [DatoCMS](https://www.datocms.com). This project is configured to fetch data from a specific administrative area using [the API DatoCMS provides](https://www.datocms.com/docs/content-management-api).
-
-You can find further information about how to integrate DatoCMS with Gatsby in [our documentation](https://www.datocms.com/docs/static-generators/gatsbyjs).
-
-This websites uses:
-
-- [GatsbyJS](https://github.com/gatsbyjs/gatsby) as website generator;
-- [gatsby-source-datocms](https://github.com/datocms/gatsby-source-datocms) to integrate the website with DatoCMS.
+ControlTrace is MIT licensed. See [`controltrace/LICENSE`](controltrace/LICENSE).
