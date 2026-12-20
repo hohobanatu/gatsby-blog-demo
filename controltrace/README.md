@@ -1,6 +1,6 @@
 # ControlTrace 1.0
 
-ControlTrace is a read-only static analyzer for React/Electron TypeScript desktop applications. It builds an evidence graph from controlled UI input through event handlers, preload bridges, IPC channels, main handlers, persistence, runtime reads, execution branches, observable effects, and reverse UI readback. It reports broken or uncertain chains instead of treating similarly named variables as proof.
+ControlTrace is a standalone, read-only static analyzer for React/Electron TypeScript desktop applications. It is independent of any host repository’s legacy application code. It builds an evidence graph from controlled UI input through event handlers, preload bridges, IPC channels, main handlers, persistence, runtime reads, execution branches, observable effects, and reverse UI readback. It reports broken or uncertain chains instead of treating similarly named variables as proof.
 
 The analyzer uses a no-emit TypeScript `Program` and `TypeChecker` for semantic and interprocedural data-flow edges, plus structural rules for broken chains and Electron security. Runtime witnesses now check value consistency and optional evidence-edge IDs, and semantic analysis has explicit scale caps. It never runs target npm scripts, executes target code, performs network requests during analysis, starts background services, collects telemetry, or requires Electron in the core.
 
@@ -48,7 +48,7 @@ Each line is one event. Timestamps are optional; sequence numbers must be monoto
 {"session":"s1","task":"planning","operation":"run","sequence":2,"component":"detection","settingKey":"planning.detection","requested":true,"effective":false,"permissionDecision":"deny","effect":"blocked"}
 ```
 
-Behavioral verification requires both a value-consistent positive effect witness and a negative permission control correlated with static evidence or an explicit `evidenceEdgeId`. A saved preference alone is never proof of effect. Missing events, invalid lines, value mismatches, unknown edges, and out-of-order sequences are reported separately.
+Behavioral verification requires both a value-consistent positive effect witness and an explicit negative-outcome control correlated with static evidence or an explicit `evidenceEdgeId`. Component names alone are not sufficient correlation, and a denied `executed` event is not a negative control. A saved preference alone is never proof of effect. Missing events, invalid lines, value mismatches, unknown edges, and out-of-order sequences are reported separately.
 
 ## Declarative patterns
 

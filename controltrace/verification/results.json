@@ -872,15 +872,15 @@
       }
     },
     "timings": {
-      "coldMs": 417.10889899999995,
-      "warmMs": 215.238964
+      "coldMs": 410.68576,
+      "warmMs": 214.18408
     },
     "memory": {
-      "rss": 476704768,
-      "heapTotal": 212647936,
-      "heapUsed": 90691112,
-      "external": 2557838,
-      "arrayBuffers": 51610
+      "rss": 673673216,
+      "heapTotal": 401014784,
+      "heapUsed": 364606056,
+      "external": 2638365,
+      "arrayBuffers": 132137
     },
     "base": {
       "stats": {
@@ -1810,15 +1810,15 @@
       }
     },
     "timings": {
-      "coldMs": 176.45583799999986,
-      "warmMs": 151.79487399999925
+      "coldMs": 165.36967000000004,
+      "warmMs": 175.0476630000012
     },
     "memory": {
-      "rss": 492130304,
-      "heapTotal": 269082624,
-      "heapUsed": 232337240,
-      "external": 2835607,
-      "arrayBuffers": 329339
+      "rss": 657895424,
+      "heapTotal": 216104960,
+      "heapUsed": 179548672,
+      "external": 2576294,
+      "arrayBuffers": 70026
     },
     "base": {
       "stats": {

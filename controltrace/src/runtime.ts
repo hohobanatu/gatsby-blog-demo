@@ -96,6 +96,8 @@ export function correlateRuntime(text: string, report: AnalysisReport, now: Date
   const staticEdgeIds = new Set(report.edges.map((edge) => edge.id));
   const positiveWitnessIds: string[] = [];
   const negativeControlIds: string[] = [];
+  const negativeEffects = new Set(['blocked', 'denied', 'no-effect', 'rejected', 'cancelled', 'execution-disabled', 'approval-refused', 'approval-timeout', 'disabled', 'refused', 'timeout']);
+  const nonEffectOutcomes = new Set(['saved', ...negativeEffects]);
   let correlatedEventCount = 0;
   let edgeCorrelationCount = 0;
   let valueMismatchCount = 0;
@@ -109,16 +111,15 @@ export function correlateRuntime(text: string, report: AnalysisReport, now: Date
     if (event.evidenceEdgeId !== undefined && !edgeCorrelated) unknownEdgeCount += 1;
     if (edgeCorrelated) edgeCorrelationCount += 1;
     const staticallyCorrelated = (settingHash !== undefined && staticHashes.has(settingHash)) ||
-      (effectHash !== undefined && staticHashes.has(effectHash)) ||
-      report.nodes.some((node) => node.boundName === event.component);
+      (effectHash !== undefined && staticHashes.has(effectHash));
     const correlated = event.evidenceEdgeId === undefined ? staticallyCorrelated : edgeCorrelated;
     if (!correlated) continue;
     correlatedEventCount += 1;
     const eventId = `runtime-${shortHash(event.session)}-${event.sequence}`;
-    if (event.permissionDecision === 'allow' && valuesMatch && !['saved', 'blocked', 'denied', 'no-effect'].includes(event.effect)) {
+    if (event.permissionDecision === 'allow' && valuesMatch && !nonEffectOutcomes.has(event.effect)) {
       positiveWitnessIds.push(eventId);
     }
-    if (event.permissionDecision === 'deny' && (!valuesMatch || !['saved', 'executed'].includes(event.effect))) {
+    if (event.permissionDecision === 'deny' && negativeEffects.has(event.effect)) {
       negativeControlIds.push(eventId);
     }
   }
@@ -136,7 +137,7 @@ export function correlateRuntime(text: string, report: AnalysisReport, now: Date
     outOfOrderCount,
     sessions: sessions.size,
     reason: verified
-      ? 'A value-consistent positive effect witness and a negative permission control were correlated with static evidence or an explicit evidence edge.'
-      : 'Behavioral verification requires valid, non-duplicate, value-consistent positive and negative events correlated with static evidence; saved preferences alone are insufficient.'
+      ? 'A value-consistent positive effect witness and an explicit negative-outcome control were correlated with static evidence or an explicit evidence edge.'
+      : 'Behavioral verification requires valid, non-duplicate, value-consistent positive events and explicit negative-outcome controls correlated with static evidence; saved preferences alone are insufficient.'
   };
 }

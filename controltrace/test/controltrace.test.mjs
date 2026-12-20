@@ -111,6 +111,22 @@ test('runtime JSONL needs a positive witness and a negative control', async () =
   const unknownEdge = await analyze(fixtureRoot, { runtimeJsonl: withEdge(1, 'allow', 'executed', 'edge-not-present') });
   assert.equal(unknownEdge.runtimeCorrelation.unknownEdgeCount, 1);
   assert.equal(unknownEdge.runtimeCorrelation.behavioralVerification, 'unverified');
+
+  const componentOnly = JSON.parse(event(1, 'allow', 'not-a-real-effect'));
+  componentOnly.settingKey = 'not-a-real-key';
+  const componentOnlyReport = await analyze(fixtureRoot, { runtimeJsonl: JSON.stringify(componentOnly) });
+  assert.equal(componentOnlyReport.runtimeCorrelation.correlatedEventCount, 0);
+  assert.equal(componentOnlyReport.runtimeCorrelation.positiveWitnessIds.length, 0);
+  assert.equal(componentOnlyReport.runtimeCorrelation.behavioralVerification, 'unverified');
+
+  const contradictoryNegative = JSON.parse(event(2, 'deny', 'executed'));
+  contradictoryNegative.effective = false;
+  const contradictoryReport = await analyze(fixtureRoot, {
+    runtimeJsonl: [event(1, 'allow', 'executed'), JSON.stringify(contradictoryNegative)].join('\n')
+  });
+  assert.equal(contradictoryReport.runtimeCorrelation.positiveWitnessIds.length, 1);
+  assert.equal(contradictoryReport.runtimeCorrelation.negativeControlIds.length, 0);
+  assert.equal(contradictoryReport.runtimeCorrelation.behavioralVerification, 'unverified');
   assert.ok(report.nodes.length > 0);
 });
 

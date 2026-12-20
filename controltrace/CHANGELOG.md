@@ -10,6 +10,7 @@
 - Add interprocedural function summaries and wrapper data-flow edges.
 - Strengthen runtime correlation with value consistency and explicit evidence-edge IDs.
 - Add semantic-reference/function-summary caps and scalability regression tests.
+- Harden runtime verification against component-only correlation and contradictory negative controls.
 
 ## 1.0.0
 
